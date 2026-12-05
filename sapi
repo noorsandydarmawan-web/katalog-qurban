@@ -301,7 +301,7 @@
     // =========================================================================
     const NAMA_USAHA = "Kandang Berkah Kurban"; // Ganti dengan nama kandang/usaha Anda
     const NOMOR_WHATSAPP_ADMIN = "6281234567890"; // Format 628xxx (tanpa tanda + atau spasi)
-    const GOOGLE_SHEET_CSV_URL = ""; // Tempel link CSV publik Google Sheets di sini (kosongkan untuk melihat data contoh)
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/1DuPy5SDStBpkPm8Z1DB2Q1VOnUpei0ohTPMNpyQcsNs/gviz/tq?tqx=out:csv&sheet=Katalog";  // Tempel link CSV publik Google Sheets di sini (kosongkan untuk melihat data contoh)
     // =========================================================================
 
     // DATA DUMMY FALLBACK (6 EKOR HEWAN CONTOH)
@@ -422,13 +422,15 @@
           row.push(current.trim());
           current = "";
         } else if ((char === "
-" || (char === "" && nextChar === "
+" || (char === "
+" && nextChar === "
 ")) && !inQuotes) {
           row.push(current.trim());
           if (row.some(cell => cell !== "")) rows.push(row);
           row = [];
           current = "";
-          if (char === "") i++;
+          if (char === "
+") i++;
         } else {
           current += char;
         }
