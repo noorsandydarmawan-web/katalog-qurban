@@ -1,253 +1,448 @@
 <!DOCTYPE html>
-<html lang="id">
+<html lang="id" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Katalog Hewan Kurban</title>
+  <title>Domba Garut Cijantung | Katalog Hewan Kurban Amanah & Sesuai Syariat</title>
+  <meta name="description" content="Katalog resmi hewan kurban sehat, terawat, bebas penyakit, dan sesuai syariat. Cek stok real-time, bobot, foto & video asli tiap ekor." />
+
+  <!-- Open Graph / Preview Link WhatsApp & Media Sosial -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://noorsandydarmawan-web.github.io/katalog-qurban/" />
+  <meta property="og:title" content="Domba Garut Cijantung | Katalog Hewan Kurban Resmi" />
+  <meta property="og:description" content="Pilih hewan kurban terbaik langsung dari kandang dengan transparansi bobot, foto asli tiap ekor, gratis perawatan hingga hari H, serta layanan antar amanah." />
+  <meta property="og:image" content="https://noorsandydarmawan-web.github.io/katalog-qurban/logo.jpg" />
+
   <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+          },
+          colors: {
+            emerald: {
+              900: '#064e3b',
+              950: '#022c22',
+            },
+            amber: {
+              600: '#d97706',
+              700: '#b45309',
+            }
+          }
+        }
+      }
+    }
+  </script>
   <style>
     body {
       background-color: #f8fafc;
-      color: #0f172a;
+      color: #1e293b;
     }
-    .badge-update-pc {
-      display: none !important;
+    .islamic-pattern {
+      background-color: #064e3b;
+      background-image: radial-gradient(rgba(217, 119, 6, 0.14) 1.5px, transparent 1.5px), radial-gradient(rgba(255, 255, 255, 0.06) 1.5px, #064e3b 1.5px);
+      background-size: 32px 32px;
+      background-position: 0 0, 16px 16px;
     }
-    @media (min-width: 640px) {
-      .badge-update-pc {
-        display: inline-flex !important;
-      }
+    .card-hover {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .card-hover:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 25px -5px rgba(6, 78, 59, 0.12), 0 8px 10px -6px rgba(6, 78, 59, 0.08);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
     }
   </style>
 </head>
-<body class="min-h-screen flex flex-col bg-[#f8fafc] text-slate-900">
+<body class="antialiased min-h-screen flex flex-col">
 
-  <!-- Header -->
-  <header class="bg-[#064e3b] text-white border-b-4 border-[#d97706] shadow-sm">
-    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col md:flex-row md:items-center md:justify-between gap-4">
-      <div>
-        <span class="inline-block text-xs font-semibold uppercase tracking-wider bg-emerald-900/80 text-amber-300 border border-amber-500/40 px-2.5 py-0.5 rounded-full mb-1.5">
-          Katalog Stok Real-Time
-        </span>
-        <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Katalog Hewan Kurban</h1>
-        <p class="text-emerald-100 text-sm mt-0.5">
-          Pantau ketersediaan Sapi, Domba, dan Kambing pilihan beserta detail bobot, grade, dan galeri foto.
-        </p>
-      </div>
-      <div class="flex items-center gap-2.5">
-        <button
-          id="refreshBtn"
-          type="button"
-          class="inline-flex items-center gap-2 bg-[#d97706] hover:bg-amber-600 active:bg-amber-700 text-white font-semibold text-sm px-4 py-2.5 rounded-xl shadow transition cursor-pointer"
-        >
-          <span>Refresh Stok</span>
+  <!-- NAVBAR -->
+  <nav class="sticky top-0 z-40 bg-[#064e3b]/95 backdrop-blur-md border-b border-emerald-800/70 text-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="#" class="flex items-center gap-2.5 group">
+        <img
+          id="navLogoImg"
+          src="logo.jpg"
+          alt="Logo Kandang"
+          onerror="this.style.display='none'; document.getElementById('navLogoFallback').classList.remove('hidden');"
+          class="w-10 h-10 rounded-full object-cover border-2 border-amber-400/80 bg-white shrink-0 shadow-sm group-hover:scale-105 transition"
+        />
+        <div id="navLogoFallback" class="hidden w-10 h-10 rounded-full bg-amber-600 flex items-center justify-center shadow-inner shrink-0">
+          <svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v2m0 14v2m9-9h-2M5 12H3m15.364-6.364l-1.414 1.414M7.05 16.95l-1.414 1.414m12.728 0l-1.414-1.414M7.05 7.05L5.636 5.636M12 8a4 4 0 100 8 4 4 0 000-8z" />
+          </svg>
+        </div>
+        <div>
+          <span id="navBrandName" class="font-extrabold text-base sm:text-lg tracking-tight block leading-none">Domba Garut Cijantung</span>
+          <span class="text-[11px] text-amber-300 font-medium tracking-wide">Katalog Kurban Resmi</span>
+        </div>
+      </a>
+
+      <div class="flex items-center gap-2">
+        <a href="#info-kandang" class="hidden md:inline-flex px-3 py-2 rounded-lg text-xs font-semibold text-emerald-100 hover:bg-emerald-800/70 transition">
+          Lokasi & Ketentuan
+        </a>
+        <button onclick="loadCatalogData(true)" title="Muat Ulang Data" class="p-2 rounded-lg bg-emerald-800/80 hover:bg-emerald-700 text-emerald-100 transition text-xs flex items-center gap-1.5">
+          <svg id="refreshIcon" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15" />
+          </svg>
+          <span class="hidden sm:inline">Refresh Stok</span>
         </button>
+        <a id="navWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="bg-amber-600 hover:bg-amber-700 text-white font-semibold text-xs sm:text-sm px-3.5 py-2 rounded-lg shadow-sm transition flex items-center gap-1.5">
+          <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+          <span>Chat Admin</span>
+        </a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <header class="islamic-pattern text-white relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-14 relative z-10">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-8">
+        <div class="max-w-2xl">
+          <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 border border-amber-500/40 text-amber-300 text-xs font-semibold mb-4">
+            <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
+            <span>Sehat, Terawat, Bebas Penyakit & Sesuai Syariat</span>
+          </div>
+          <h1 id="heroBrandName" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
+            Domba Garut Cijantung
+          </h1>
+          <p id="heroSubtitle" class="mt-3 sm:mt-4 text-emerald-100/90 text-sm sm:text-lg leading-relaxed">
+            Pilih hewan kurban terbaik langsung dari kandang dengan transparansi bobot, foto & video asli tiap ekor, gratis perawatan hingga hari H, serta layanan antar amanah.
+          </p>
+
+          <div class="mt-6 flex flex-wrap items-center gap-3">
+            <a id="heroWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-xl shadow-lg shadow-amber-900/30 transition transform hover:-translate-y-0.5 text-sm sm:text-base">
+              <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+              <span>Konsultasi & Survei Kandang</span>
+            </a>
+            <a href="#katalog" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-5 py-3 rounded-xl transition text-sm sm:text-base">
+              <span>Lihat Katalog Hewan</span>
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </a>
+          </div>
+        </div>
+
+        <!-- BADGE LOGO BESAR DI HERO (TAMPIL DI LAYAR MEDIUM/DESKTOP) -->
+        <div class="hidden md:flex flex-col items-center justify-center shrink-0">
+          <div class="p-2 rounded-full bg-gradient-to-b from-amber-400/50 to-emerald-800/40 shadow-2xl">
+            <img
+              id="heroLogoImg"
+              src="logo.jpg"
+              alt="Logo Resmi Kandang"
+              onerror="this.parentElement.parentElement.style.display='none'"
+              class="w-40 h-40 lg:w-44 lg:h-44 rounded-full object-cover border-4 border-amber-400/80 bg-[#f8f5ec]"
+            />
+          </div>
+        </div>
+      </div>
+
+      <!-- REAL-TIME STOCK SUMMARY CARDS -->
+      <div class="mt-8 sm:mt-10 grid grid-cols-3 gap-2.5 sm:gap-4 max-w-2xl">
+        <div class="bg-emerald-950/75 backdrop-blur border border-emerald-700/60 rounded-2xl p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm text-emerald-200 font-medium">Stok Ready</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400"></span>
+          </div>
+          <p id="statReady" class="text-2xl sm:text-3xl font-extrabold text-white mt-1">0</p>
+          <span class="text-[11px] text-emerald-300/80 hidden sm:inline">Siap dipesan</span>
+        </div>
+
+        <div class="bg-emerald-950/75 backdrop-blur border border-amber-500/40 rounded-2xl p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm text-amber-200 font-medium">Booked</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-amber-400"></span>
+          </div>
+          <p id="statBooked" class="text-2xl sm:text-3xl font-extrabold text-amber-400 mt-1">0</p>
+          <span class="text-[11px] text-amber-200/75 hidden sm:inline">Dalam proses DP</span>
+        </div>
+
+        <div class="bg-emerald-950/75 backdrop-blur border border-slate-500/40 rounded-2xl p-3.5 sm:p-4">
+          <div class="flex items-center justify-between">
+            <span class="text-xs sm:text-sm text-slate-300 font-medium">Terjual</span>
+            <span class="w-2.5 h-2.5 rounded-full bg-rose-400"></span>
+          </div>
+          <p id="statTerjual" class="text-2xl sm:text-3xl font-extrabold text-slate-200 mt-1">0</p>
+          <span class="text-[11px] text-slate-300/75 hidden sm:inline">Alhamdulillah laku</span>
+        </div>
       </div>
     </div>
   </header>
 
-  <!-- Main Content -->
-  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-6 space-y-6">
+  <!-- DATA SOURCE NOTICE BANNER -->
+  <div id="demoBanner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
+      <p>
+        <strong class="font-semibold">Mode Pratinjau (Data Contoh):</strong> Gagal memuat data Google Sheets. Menampilkan data contoh bawaan.
+      </p>
+      <button onclick="document.getElementById('demoBanner').classList.add('hidden')" class="text-amber-700 hover:text-amber-950 font-bold px-2">✕</button>
+    </div>
+  </div>
 
-    <!-- Statistik Stok -->
-    <section aria-label="Ringkasan Stok" class="grid grid-cols-1 sm:grid-cols-3 gap-4">
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Stok Ready</p>
-          <p id="countReady" class="text-2xl font-bold text-[#064e3b] mt-1">0</p>
-        </div>
-        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Tersedia</span>
-      </div>
+  <!-- MAIN CONTENT -->
+  <main id="katalog" class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-10">
 
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Status Booked</p>
-          <p id="countBooked" class="text-2xl font-bold text-[#d97706] mt-1">0</p>
-        </div>
-        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Di-booking</span>
-      </div>
-
-      <div class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm flex items-center justify-between">
-        <div>
-          <p class="text-xs font-semibold uppercase tracking-wide text-slate-500">Status Terjual</p>
-          <p id="countTerjual" class="text-2xl font-bold text-slate-700 mt-1">0</p>
-        </div>
-        <span class="px-3 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">Terjual</span>
-      </div>
-    </section>
-
-    <!-- Filter, Pencarian & Urutan -->
-    <section aria-label="Filter Katalog" class="bg-white rounded-2xl border border-slate-200 p-4 shadow-sm space-y-4">
-      <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
-        <!-- Pencarian Kode / Bobot / Ras -->
-        <div class="md:col-span-2">
-          <label for="searchInput" class="block text-xs font-semibold text-slate-600 mb-1">
-            Cari Kode, Bobot, Ras, atau Grade
-          </label>
-          <input
-            id="searchInput"
-            type="text"
-            placeholder="Contoh: DM-01, 42 - 46 kg, Limousin..."
-            class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#064e3b] focus:border-[#064e3b]"
-          />
-        </div>
-
+    <!-- FILTER & SEARCH CONTROL PANEL -->
+    <section class="bg-white rounded-2xl shadow-sm border border-slate-200/80 p-4 sm:p-6 mb-7">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-100">
         <!-- Filter Jenis Hewan -->
         <div>
-          <label for="jenisFilter" class="block text-xs font-semibold text-slate-600 mb-1">
-            Jenis Hewan
-          </label>
-          <select
-            id="jenisFilter"
-            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#064e3b] focus:border-[#064e3b]"
-          >
-            <option value="ALL">Semua Jenis</option>
-            <option value="Sapi">Sapi</option>
-            <option value="Domba">Domba</option>
-            <option value="Kambing">Kambing</option>
-          </select>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Jenis Hewan</label>
+          <div id="jenisFilterGroup" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button data-jenis="Semua" class="jenis-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-[#064e3b] text-white shadow-sm">Semua</button>
+            <button data-jenis="Sapi" class="jenis-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">Sapi</button>
+            <button data-jenis="Domba" class="jenis-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">Domba</button>
+            <button data-jenis="Kambing" class="jenis-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">Kambing</button>
+          </div>
         </div>
 
         <!-- Filter Status -->
         <div>
-          <label for="statusFilter" class="block text-xs font-semibold text-slate-600 mb-1">
-            Status Ketersediaan
-          </label>
-          <select
-            id="statusFilter"
-            class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#064e3b] focus:border-[#064e3b]"
-          >
-            <option value="ALL">Semua Status</option>
-            <option value="Ready">Ready</option>
-            <option value="Booked">Booked</option>
-            <option value="Terjual">Terjual</option>
-          </select>
+          <label class="block text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2">Status Ketersediaan</label>
+          <div id="statusFilterGroup" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1">
+            <button data-status="Semua" class="status-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-amber-600 text-white shadow-sm">Semua</button>
+            <button data-status="Ready" class="status-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">Ready</button>
+            <button data-status="Booked" class="status-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">Booked</button>
+            <button data-status="Terjual" class="status-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200">Terjual</button>
+          </div>
         </div>
       </div>
 
-      <div class="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-slate-100">
-        <div class="flex flex-wrap items-center gap-2">
-          <span id="resultCounter" class="text-xs sm:text-sm font-medium text-slate-600">
-            Menampilkan 0 ekor hewan kurban
-          </span>
-          <span id="lastUpdatedBadge" class="badge-update-pc hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-500 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
-            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
-            <span id="lastUpdatedText">Sinkron</span>
-          </span>
+      <!-- Search & Sort Bar -->
+      <div class="mt-4 grid grid-cols-1 sm:grid-cols-12 gap-3 items-center">
+        <div class="sm:col-span-7 relative">
+          <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+          </svg>
+          <input
+            type="text"
+            id="searchInput"
+            placeholder="Cari Kode Hewan (misal: SP-01), Ras, atau Bobot..."
+            class="w-full pl-10 pr-9 py-2.5 bg-slate-50 border border-slate-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-[#064e3b] focus:bg-white transition"
+          />
+          <button id="clearSearchBtn" onclick="clearSearch()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 text-xs font-bold">✕</button>
         </div>
 
-        <div class="flex items-center gap-2">
-          <label for="sortSelect" class="text-xs font-semibold text-slate-600">Urutkan Harga:</label>
+        <div class="sm:col-span-5 flex items-center gap-2">
+          <label for="sortSelect" class="text-xs font-semibold text-slate-500 whitespace-nowrap">Urutkan:</label>
           <select
             id="sortSelect"
-            class="rounded-xl border border-slate-300 px-3 py-1.5 text-xs sm:text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#064e3b]"
+            class="w-full py-2.5 px-3 bg-slate-50 border border-slate-200 rounded-xl text-sm font-medium text-slate-700 focus:outline-none focus:ring-2 focus:ring-[#064e3b] focus:bg-white transition"
           >
-            <option value="default">Default</option>
-            <option value="harga-asc">Termurah ke Termahal</option>
-            <option value="harga-desc">Termahal ke Termurah</option>
+            <option value="default">Default (Urutan Katalog)</option>
+            <option value="price-asc">Harga: Termurah ke Termahal</option>
+            <option value="price-desc">Harga: Termahal ke Termurah</option>
           </select>
         </div>
       </div>
     </section>
 
-    <!-- Daftar Hewan Kurban -->
-    <section id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5"></section>
-
-    <!-- Pesan Kosong -->
-    <div id="emptyState" class="hidden bg-white rounded-2xl border border-dashed border-slate-300 p-10 text-center">
-      <p class="text-base font-semibold text-slate-700">Tidak ada hewan kurban yang cocok dengan filter.</p>
-      <p class="text-sm text-slate-500 mt-1">Coba ubah kata kunci pencarian atau reset filter jenis dan status.</p>
-    </div>
-  </main>
-
-  <!-- Footer -->
-  <footer class="bg-white border-t border-slate-200 py-4 px-4 text-center text-xs text-slate-500">
-    Katalog Hewan Kurban • Data tersinkronisasi dengan Google Sheets CSV
-  </footer>
-
-  <!-- Modal Galeri Multi-Foto -->
-  <div
-    id="photoModal"
-    class="fixed inset-0 z-50 hidden bg-slate-950/80 backdrop-blur-xs flex items-center justify-center p-4"
-    role="dialog"
-    aria-modal="true"
-    aria-labelledby="modalTitle"
-  >
-    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl border border-slate-200">
-      <!-- Header Modal -->
-      <div class="flex items-center justify-between px-4 py-3 bg-[#064e3b] text-white">
-        <div>
-          <h2 id="modalTitle" class="text-sm sm:text-base font-bold">Detail Foto Hewan</h2>
-          <p id="modalSubtitle" class="text-xs text-emerald-200"></p>
-        </div>
-        <button
-          id="closeModalBtn"
-          type="button"
-          aria-label="Tutup modal"
-          class="w-8 h-8 rounded-lg bg-emerald-900 hover:bg-emerald-800 text-white font-bold flex items-center justify-center cursor-pointer"
-        >
-          ×
-        </button>
-      </div>
-
-      <!-- Area Foto Utama + Navigasi Prev/Next -->
-      <div class="relative bg-slate-900 flex items-center justify-center min-h-[260px] sm:min-h-[360px]">
-        <img
-          id="modalMainImage"
-          src=""
-          alt="Foto hewan kurban"
-          class="max-h-[380px] w-full object-contain"
-        />
-
-        <button
-          id="prevPhotoBtn"
-          type="button"
-          aria-label="Foto sebelumnya"
-          class="hidden absolute left-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white font-bold flex items-center justify-center cursor-pointer"
-        >
-          ‹
-        </button>
-
-        <button
-          id="nextPhotoBtn"
-          type="button"
-          aria-label="Foto berikutnya"
-          class="hidden absolute right-3 top-1/2 -translate-y-1/2 w-9 h-9 rounded-full bg-black/60 hover:bg-black/80 text-white font-bold flex items-center justify-center cursor-pointer"
-        >
-          ›
-        </button>
-
-        <span
-          id="modalPhotoCounter"
-          class="absolute bottom-3 right-3 text-xs font-medium bg-black/70 text-white px-2.5 py-1 rounded-full"
-        >
-          Foto 1 dari 1
+    <!-- RESULT COUNTER & LAST SYNC -->
+    <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
+      <div class="flex items-center gap-3">
+        <p class="text-sm text-slate-600">
+          Menampilkan <span id="resultCount" class="font-bold text-[#064e3b]">0</span> ekor hewan kurban
+        </p>
+        <span id="lastUpdatedBadge" class="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-500 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
+          <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+          <span id="lastUpdatedText">Sinkron</span>
         </span>
       </div>
+      <button id="resetAllBtn" onclick="resetAllFilters()" class="hidden text-xs font-semibold text-amber-700 hover:underline">
+        Reset Semua Filter
+      </button>
+    </div>
 
-      <!-- Baris Thumbnail & Aksi -->
-      <div class="p-4 bg-slate-50 border-t border-slate-200 space-y-3">
-        <div id="modalThumbnails" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+    <!-- LOADING STATE -->
+    <div id="loadingState" class="hidden py-16 text-center">
+      <div class="inline-block w-10 h-10 border-4 border-emerald-200 border-t-[#064e3b] rounded-full animate-spin"></div>
+      <p class="mt-3 text-sm font-medium text-slate-500">Memuat data katalog terbaru...</p>
+    </div>
 
-        <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
-          <a
-            id="modalVideoLink"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="hidden text-xs font-semibold text-[#064e3b] hover:underline"
-          >
-            Tonton Video Preview →
-          </a>
-          <a
-            id="modalWaBtn"
-            href="#"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="ml-auto inline-flex items-center justify-center bg-[#064e3b] hover:bg-emerald-900 text-white text-xs sm:text-sm font-semibold px-4 py-2 rounded-xl transition"
-          >
-            Pesan via WhatsApp
-          </a>
+    <!-- EMPTY STATE -->
+    <div id="emptyState" class="hidden bg-white rounded-2xl border border-slate-200 p-10 text-center">
+      <div class="w-14 h-14 mx-auto rounded-full bg-slate-100 flex items-center justify-center text-slate-400 mb-3">
+        <svg class="w-7 h-7" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M9.172 16.172a4 4 0 015.656 0M9 10h.01M15 10h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+      </div>
+      <h3 class="text-base font-bold text-slate-800">Hewan tidak ditemukan</h3>
+      <p class="text-sm text-slate-500 mt-1">Coba ubah kata kunci pencarian atau pilih filter status/jenis yang lain.</p>
+      <button onclick="resetAllFilters()" class="mt-4 px-4 py-2 bg-[#064e3b] text-white text-xs font-semibold rounded-xl hover:bg-emerald-950 transition">
+        Tampilkan Semua Hewan
+      </button>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <section id="catalogGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6"></section>
+
+    <!-- TRUST, SYARIAT, LOKASI & KETENTUAN SECTION -->
+    <section id="info-kandang" class="mt-14 pt-10 border-t border-slate-200/80">
+      <div class="text-center max-w-2xl mx-auto mb-8">
+        <span class="text-xs font-bold uppercase tracking-wider text-amber-700">Transparan & Amanah</span>
+        <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-1">Informasi Kandang & Ketentuan Kurban</h2>
+        <p class="text-sm text-slate-600 mt-2">Kami berkomitmen menjaga kualitas hewan sejak di kandang hingga tiba di lokasi penyembelihan.</p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+        <!-- Card 1: Jaminan Syariat & Kesehatan -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#064e3b] flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-extrabold text-slate-900">Jaminan Syariat & Kesehatan</h3>
+          <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-600">
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span>Hewan sehat, lincah, tidak cacat, dan bebas penyakit menular.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span>Cukup umur sesuai ketentuan syariat ibadah kurban.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-emerald-600 font-bold">✓</span>
+              <span>Bisa pantau kondisi via foto & video terbaru tiap ekor.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 2: Skema DP, Perawatan & Pengiriman -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm">
+          <div class="w-10 h-10 rounded-xl bg-amber-50 text-amber-700 flex items-center justify-center mb-4">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+            </svg>
+          </div>
+          <h3 class="text-base font-extrabold text-slate-900">Booking, Perawatan & Antar</h3>
+          <ul class="mt-3 space-y-2 text-xs sm:text-sm text-slate-600">
+            <li class="flex items-start gap-2">
+              <span class="text-amber-600 font-bold">•</span>
+              <span>Booking tanda jadi (DP) mengunci kode hewan pilihan Anda.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-600 font-bold">•</span>
+              <span>Gratis pakan dan perawatan intensif di kandang hingga H-1.</span>
+            </li>
+            <li class="flex items-start gap-2">
+              <span class="text-amber-600 font-bold">•</span>
+              <span>Layanan antar amanah area Jakarta Timur, Depok & sekitarnya.</span>
+            </li>
+          </ul>
+        </div>
+
+        <!-- Card 3: Lokasi Kandang & Survei -->
+        <div class="bg-white rounded-2xl border border-slate-200/90 p-5 sm:p-6 shadow-sm flex flex-col justify-between">
+          <div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-50 text-[#064e3b] flex items-center justify-center mb-4">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" />
+                <path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" />
+              </svg>
+            </div>
+            <h3 class="text-base font-extrabold text-slate-900">Survei Langsung ke Kandang</h3>
+            <p id="kandangAddressText" class="mt-2 text-xs sm:text-sm text-slate-600 leading-relaxed">
+              Area Cijantung / Pasar Rebo, Jakarta Timur. Silakan hubungi admin untuk jadwal kunjungan & share lokasi tepat.
+            </p>
+          </div>
+          <div class="mt-4 pt-3 border-t border-slate-100 flex items-center gap-2">
+            <a id="mapsBtn" href="https://maps.google.com/?q=Cijantung+Pasar+Rebo+Jakarta+Timur" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-xs text-center transition">
+              Buka Google Maps
+            </a>
+            <a id="surveiWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 py-2.5 px-3 rounded-xl bg-[#064e3b] hover:bg-emerald-950 text-white font-bold text-xs text-center transition">
+              Janji Survei
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- TOAST NOTIFICATION (UNTUK SALIN LINK) -->
+  <div id="toastNotice" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden bg-slate-900 text-white text-xs sm:text-sm font-semibold px-4 py-2.5 rounded-xl shadow-lg">
+    Detail hewan disalin ke clipboard!
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-[#064e3b] text-emerald-100 border-t border-emerald-800 mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
+      <div class="flex items-center gap-3">
+        <img
+          id="footerLogoImg"
+          src="logo.jpg"
+          alt="Logo Kandang"
+          onerror="this.style.display='none'"
+          class="w-10 h-10 rounded-full object-cover border border-amber-400/70 bg-white shrink-0"
+        />
+        <div>
+          <p id="footerBrandName" class="font-bold text-white text-base">Domba Garut Cijantung</p>
+          <p class="text-xs text-emerald-200/80 mt-0.5">Melayani Ibadah Kurban dengan Amanah, Sehat, dan Sesuai Syariat Islam.</p>
+        </div>
+      </div>
+      <p class="text-xs text-emerald-300/75">
+        © <span id="currentYear"></span> Hak Cipta Dilindungi. Update Stok Real-Time.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MODAL / POP-UP DETAIL FOTO & VIDEO -->
+  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" onclick="closePhotoModal(event)">
+    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all" onclick="event.stopPropagation()">
+      <div class="relative bg-slate-900">
+        <!-- Container Foto -->
+        <img id="modalImage" src="" alt="Detail Hewan Kurban" class="w-full max-h-[60vh] object-contain mx-auto" />
+
+        <!-- Container Pemutar Video Embed (Muncul saat mode video aktif) -->
+        <div id="modalVideoWrapper" class="hidden w-full aspect-video bg-black">
+          <iframe id="modalVideoIframe" class="w-full h-full" src="" title="Video Hewan Kurban" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <button onclick="closePhotoModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition" aria-label="Tutup">
+          ✕
+        </button>
+        <span id="modalBadge" class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow"></span>
+      </div>
+
+      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div>
+          <div class="flex items-center gap-2">
+            <span id="modalKode" class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-[#064e3b] font-extrabold text-xs border border-emerald-200"></span>
+            <span id="modalGrade" class="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 font-bold text-xs border border-amber-200"></span>
+          </div>
+          <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900 mt-1.5"></h3>
+          <p id="modalSpecs" class="text-sm text-slate-600 mt-0.5"></p>
+          <p id="modalNote" class="hidden text-xs text-slate-500 mt-1 italic"></p>
+        </div>
+        <div class="sm:text-right flex flex-col items-stretch sm:items-end gap-2">
+          <div>
+            <p class="text-xs text-slate-400 font-medium">Harga Kurban</p>
+            <p id="modalPrice" class="text-xl font-extrabold text-[#064e3b]"></p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button type="button" id="modalToggleMediaBtn" onclick="toggleModalMedia()" class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-amber-100 hover:bg-amber-200 text-amber-900 transition">
+              ▶ Putar Video
+            </button>
+            <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition">
+              Pesan via WhatsApp
+            </a>
+          </div>
         </div>
       </div>
     </div>
@@ -255,49 +450,28 @@
 
   <script>
     // =========================================================================
-    // KONFIGURASI
+    // KONFIGURASI UTAMA (MUDAH DIEDIT DARI HP)
     // =========================================================================
-    const CONFIG = {
-      // Ganti dengan URL CSV hasil "Publikasikan ke web" dari Google Sheets (sheet Katalog)
-      csvUrl: "",
-      // Ganti dengan nomor WhatsApp tujuan (format internasional tanpa '+' atau spasi, contoh: 6281234567890)
-      whatsappNumber: "6281234567890"
-    };
+    const NAMA_USAHA = "Domba Garut Cijantung";
+    const LOGO_FILE = "logo.jpg";
+    const NOMOR_WHATSAPP_ADMIN = "6287868966300";
+    const ALAMAT_KANDANG = "Area Cijantung / Pasar Rebo, Jakarta Timur. Silakan hubungi admin untuk jadwal kunjungan & share lokasi tepat.";
+    const LINK_GOOGLE_MAPS = "https://maps.google.com/?q=Cijantung+Pasar+Rebo+Jakarta+Timur";
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe5-Pm32M-fDki_mFpItR9VNrwP5MZxtxpmTlsCmV3DbmoVCIIRDom-YpiNa0PAbNGggWUsc5Rc9Vl/pub?gid=0&single=true&output=csv";
+    // =========================================================================
 
-    // Data cadangan bila csvUrl belum diisi atau gagal diakses
-    const FALLBACK_DATA = [
+    const DUMMY_ANIMALS = [
       {
         kode: "SP-01",
         jenis: "Sapi",
         ras: "Sapi Limousin Cross",
         bobot: "420 - 450 kg",
         grade: "Super Platinum",
-        harga: "28500000",
+        harga: 28500000,
         status: "Ready",
-        foto: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80 | https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=900&q=80",
-        video: "https://www.youtube.com/watch?v=aqz-KE-bpKQ"
-      },
-      {
-        kode: "SP-02",
-        jenis: "Sapi",
-        ras: "Sapi Simental",
-        bobot: "360 - 390 kg",
-        grade: "Grade A",
-        harga: "24500000",
-        status: "Booked",
-        foto: "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=900&q=80",
-        video: ""
-      },
-      {
-        kode: "SP-03",
-        jenis: "Sapi",
-        ras: "Sapi Bali",
-        bobot: "280 - 310 kg",
-        grade: "Ekonomis",
-        harga: "19800000",
-        status: "Terjual",
-        foto: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=80",
-        video: ""
+        foto: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80",
+        video: "",
+        keterangan: ""
       },
       {
         kode: "DM-01",
@@ -305,94 +479,75 @@
         ras: "Domba Garut Tanduk",
         bobot: "42 - 46 kg",
         grade: "VIP Tanduk",
-        harga: "4750000",
+        harga: 4750000,
         status: "Ready",
-        foto: "https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=900&q=80 | https://images.unsplash.com/photo-1511117833895-4b473c0b85d6?auto=format&fit=crop&w=900&q=80",
-        video: ""
-      },
-      {
-        kode: "DM-02",
-        jenis: "Domba",
-        ras: "Domba Texel",
-        bobot: "35 - 38 kg",
-        grade: "Grade A",
-        harga: "3650000",
-        status: "Ready",
-        foto: "https://images.unsplash.com/photo-1511117833895-4b473c0b85d6?auto=format&fit=crop&w=900&q=80",
-        video: ""
-      },
-      {
-        kode: "KB-01",
-        jenis: "Kambing",
-        ras: "Kambing Etawa Super",
-        bobot: "38 - 42 kg",
-        grade: "Super",
-        harga: "4200000",
-        status: "Booked",
-        foto: "https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=900&q=80",
-        video: ""
+        foto: "https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=900&q=80",
+        video: "",
+        keterangan: ""
       }
     ];
 
-    let allItems = [];
-    let modalPhotos = [];
-    let modalIndex = 0;
-    let activeModalItem = null;
+    let allAnimals = [];
+    let filterJenis = "Semua";
+    let filterStatus = "Semua";
+    let searchQuery = "";
+    let sortBy = "default";
+    let currentModalVideoEmbed = "";
+    let isShowingVideo = false;
 
-    // =========================================================================
-    // UTILITAS
-    // =========================================================================
-    function parsePrice(val) {
-      const num = Number(String(val || "0").replace(/[^0-9]/g, ""));
-      return Number.isFinite(num) ? num : 0;
+    function initBranding() {
+      document.title = `${NAMA_USAHA} | Katalog Hewan Kurban`;
+      document.getElementById("navBrandName").textContent = NAMA_USAHA;
+      document.getElementById("heroBrandName").textContent = NAMA_USAHA;
+      document.getElementById("footerBrandName").textContent = NAMA_USAHA;
+      document.getElementById("kandangAddressText").textContent = ALAMAT_KANDANG;
+      document.getElementById("mapsBtn").href = LINK_GOOGLE_MAPS;
+      document.getElementById("currentYear").textContent = new Date().getFullYear();
+
+      document.getElementById("navLogoImg").src = LOGO_FILE;
+      document.getElementById("heroLogoImg").src = LOGO_FILE;
+      document.getElementById("footerLogoImg").src = LOGO_FILE;
+
+      const generalMsg = encodeURIComponent(`Assalamualaikum Admin ${NAMA_USAHA}, saya ingin bertanya mengenai ketersediaan hewan kurban.`);
+      const surveiMsg = encodeURIComponent(`Assalamualaikum Admin ${NAMA_USAHA}, saya ingin janji jadwal survei hewan kurban ke kandang.`);
+      const waLink = `https://wa.me/${NOMOR_WHATSAPP_ADMIN}?text=${generalMsg}`;
+      document.getElementById("navWaBtn").href = waLink;
+      document.getElementById("heroWaBtn").href = waLink;
+      document.getElementById("surveiWaBtn").href = `https://wa.me/${NOMOR_WHATSAPP_ADMIN}?text=${surveiMsg}`;
+
+      const urlParams = new URLSearchParams(window.location.search);
+      const kodeParam = urlParams.get("kode");
+      if (kodeParam) {
+        searchQuery = kodeParam;
+        document.getElementById("searchInput").value = kodeParam;
+        document.getElementById("clearSearchBtn").classList.remove("hidden");
+      }
     }
 
-    function formatRupiah(val) {
+    function formatRupiah(angka) {
+      const num = Number(String(angka).replace(/[^0-9]/g, "")) || 0;
       return new Intl.NumberFormat("id-ID", {
         style: "currency",
         currency: "IDR",
+        minimumFractionDigits: 0,
         maximumFractionDigits: 0
-      }).format(parsePrice(val));
+      }).format(num);
     }
 
-    function parsePhotoList(fotoField) {
-      if (!fotoField) return [];
-      return String(fotoField)
-        .split(/[|,]/)
-        .map((url) => url.trim())
-        .filter((url) => url.length > 0);
-    }
-
-    function getStatusBadge(status) {
-      const normalized = String(status || "").trim().toLowerCase();
-      if (normalized === "ready") {
-        return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-emerald-100 text-emerald-800">Ready</span>`;
+    function formatImageUrl(url) {
+      if (!url) return "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80";
+      const trimmed = url.trim();
+      const driveMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (trimmed.includes("drive.google.com") && driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
       }
-      if (normalized === "booked") {
-        return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 text-amber-800">Booked</span>`;
-      }
-      return `<span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-slate-200 text-slate-700">Terjual</span>`;
+      return trimmed;
     }
 
-    function buildWhatsAppUrl(item) {
-      const pesan = [
-        "Assalamualaikum, saya ingin menanyakan info hewan kurban berikut:",
-        `- Kode: ${item.kode}`,
-        `- Jenis / Ras: ${item.jenis} - ${item.ras}`,
-        `- Bobot: ${item.bobot}`,
-        `- Grade: ${item.grade}`,
-        `- Harga: ${formatRupiah(item.harga)}`,
-        `- Status: ${item.status}`
-      ].join("\n");
-
-      return `https://wa.me/${CONFIG.whatsappNumber}?text=${encodeURIComponent(pesan)}`;
-    }
-
-    // Parser CSV sederhana untuk menangani tanda kutip ganda
     function parseCSV(csvText) {
       const rows = [];
       let row = [];
-      let field = "";
+      let current = "";
       let inQuotes = false;
 
       for (let i = 0; i < csvText.length; i++) {
@@ -401,330 +556,461 @@
 
         if (char === '"') {
           if (inQuotes && nextChar === '"') {
-            field += '"';
+            current += '"';
             i++;
           } else {
             inQuotes = !inQuotes;
           }
         } else if (char === "," && !inQuotes) {
-          row.push(field.trim());
-          field = "";
-        } else if ((char === "\n" || char === "\r") && !inQuotes) {
-          if (char === "\r" && nextChar === "\n") i++;
-          row.push(field.trim());
-          if (row.some((cell) => cell !== "")) rows.push(row);
+          row.push(current.trim());
+          current = "";
+        } else if ((char === "\n" || (char === "\r" && nextChar === "\n")) && !inQuotes) {
+          row.push(current.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
           row = [];
-          field = "";
+          current = "";
+          if (char === "\r") i++;
+        } else if (char === "\r" && !inQuotes) {
+          row.push(current.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = [];
+          current = "";
         } else {
-          field += char;
+          current += char;
         }
       }
-
-      if (field.length > 0 || row.length > 0) {
-        row.push(field.trim());
-        if (row.some((cell) => cell !== "")) rows.push(row);
+      if (current !== "" || row.length > 0) {
+        row.push(current.trim());
+        if (row.some(cell => cell !== "")) rows.push(row);
       }
 
       if (rows.length < 2) return [];
 
-      const headers = rows[0].map((h) => h.trim().toLowerCase());
-      return rows.slice(1).map((cols) => {
+      const headers = rows[0].map(h => h.toLowerCase().trim());
+      return rows.slice(1).map(r => {
         const obj = {};
         headers.forEach((h, idx) => {
-          obj[h] = (cols[idx] || "").trim();
+          obj[h] = r[idx] || "";
         });
-        return obj;
+
+        const rawHarga = String(obj.harga || "0").replace(/[^0-9]/g, "");
+        return {
+          kode: obj.kode || "-",
+          jenis: normalizeJenis(obj.jenis || "Sapi"),
+          ras: obj.ras || obj.jenis || "Hewan Kurban",
+          bobot: obj.bobot || "-",
+          grade: obj.grade || obj.kelas || "Standar",
+          harga: parseInt(rawHarga, 10) || 0,
+          status: normalizeStatus(obj.status || "Ready"),
+          foto: formatImageUrl(obj.foto),
+          video: (obj.video || "").trim(),
+          keterangan: (obj.keterangan || obj.catatan || "").trim()
+        };
       });
     }
 
-    // =========================================================================
-    // RENDER STATISTIK & KATALOG
-    // =========================================================================
-    function updateStats(items) {
-      let ready = 0;
-      let booked = 0;
-      let terjual = 0;
-
-      items.forEach((item) => {
-        const st = String(item.status || "").trim().toLowerCase();
-        if (st === "ready") ready++;
-        else if (st === "booked") booked++;
-        else if (st === "terjual") terjual++;
-      });
-
-      document.getElementById("countReady").textContent = ready;
-      document.getElementById("countBooked").textContent = booked;
-      document.getElementById("countTerjual").textContent = terjual;
+    function normalizeJenis(val) {
+      const lower = val.toLowerCase();
+      if (lower.includes("sapi")) return "Sapi";
+      if (lower.includes("domba")) return "Domba";
+      if (lower.includes("kambing")) return "Kambing";
+      return val;
     }
 
-    function updateTimestampBadge() {
-      const now = new Date();
-      const jam = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
-      document.getElementById("lastUpdatedText").textContent = `Update pukul ${jam} WIB`;
-      document.getElementById("lastUpdatedBadge").classList.remove("hidden");
+    function normalizeStatus(val) {
+      const lower = val.toLowerCase();
+      if (lower.includes("terjual") || lower.includes("sold") || lower.includes("laku")) return "Terjual";
+      if (lower.includes("book") || lower.includes("dp") || lower.includes("pesan")) return "Booked";
+      return "Ready";
     }
 
-    function getFilteredAndSortedItems() {
-      const keyword = document.getElementById("searchInput").value.trim().toLowerCase();
-      const jenis = document.getElementById("jenisFilter").value;
-      const status = document.getElementById("statusFilter").value;
-      const sort = document.getElementById("sortSelect").value;
+    async function loadCatalogData(isManualRefresh = false) {
+      const loadingEl = document.getElementById("loadingState");
+      const gridEl = document.getElementById("catalogGrid");
+      const demoBanner = document.getElementById("demoBanner");
+      const refreshIcon = document.getElementById("refreshIcon");
 
-      let filtered = allItems.filter((item) => {
-        const matchJenis = jenis === "ALL" || String(item.jenis).toLowerCase() === jenis.toLowerCase();
-        const matchStatus = status === "ALL" || String(item.status).toLowerCase() === status.toLowerCase();
-        const hay = `${item.kode} ${item.jenis} ${item.ras} ${item.bobot} ${item.grade}`.toLowerCase();
-        const matchKeyword = !keyword || hay.includes(keyword);
-        return matchJenis && matchStatus && matchKeyword;
-      });
+      if (isManualRefresh) refreshIcon.classList.add("animate-spin");
+      loadingEl.classList.remove("hidden");
+      gridEl.classList.add("hidden");
 
-      if (sort === "harga-asc") {
-        filtered.sort((a, b) => parsePrice(a.harga) - parsePrice(b.harga));
-      } else if (sort === "harga-desc") {
-        filtered.sort((a, b) => parsePrice(b.harga) - parsePrice(a.harga));
+      try {
+        if (!GOOGLE_SHEET_CSV_URL || GOOGLE_SHEET_CSV_URL.trim() === "") {
+          allAnimals = [...DUMMY_ANIMALS];
+          demoBanner.classList.remove("hidden");
+        } else {
+          const cacheBusterUrl = `${GOOGLE_SHEET_CSV_URL}${GOOGLE_SHEET_CSV_URL.includes("?") ? "&" : "?"}t=${Date.now()}`;
+          const response = await fetch(cacheBusterUrl);
+          if (!response.ok) throw new Error("Gagal mengambil CSV dari Google Sheets");
+          const csvText = await response.text();
+          const parsed = parseCSV(csvText);
+          allAnimals = parsed.length > 0 ? parsed : [...DUMMY_ANIMALS];
+          demoBanner.classList.add("hidden");
+
+          const now = new Date();
+          const jam = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
+          document.getElementById("lastUpdatedText").textContent = `Update pukul ${jam} WIB`;
+          document.getElementById("lastUpdatedBadge").classList.remove("hidden");
+        }
+      } catch (error) {
+        console.error("Error memuat Google Sheets, menggunakan data fallback:", error);
+        allAnimals = [...DUMMY_ANIMALS];
+        demoBanner.classList.remove("hidden");
+      } finally {
+        loadingEl.classList.add("hidden");
+        gridEl.classList.remove("hidden");
+        if (isManualRefresh) setTimeout(() => refreshIcon.classList.remove("animate-spin"), 400);
+        updateStats();
+        renderCatalog();
       }
+    }
 
-      return filtered;
+    function updateStats() {
+      const readyCount = allAnimals.filter(a => a.status === "Ready").length;
+      const bookedCount = allAnimals.filter(a => a.status === "Booked").length;
+      const terjualCount = allAnimals.filter(a => a.status === "Terjual").length;
+
+      document.getElementById("statReady").textContent = readyCount;
+      document.getElementById("statBooked").textContent = bookedCount;
+      document.getElementById("statTerjual").textContent = terjualCount;
+    }
+
+    function buildWaOrderLink(animal) {
+      const hargaFormatted = formatRupiah(animal.harga);
+      const jenisLengkap = animal.ras && animal.ras.toLowerCase() !== animal.jenis.toLowerCase()
+        ? `${animal.jenis} (${animal.ras})`
+        : animal.jenis;
+      const message = `Assalamualaikum Admin ${NAMA_USAHA}, saya tertarik dengan hewan kurban Kode: ${animal.kode}, Jenis: ${jenisLengkap}, Bobot: ${animal.bobot}, Harga: ${hargaFormatted}. Apakah masih tersedia?`;
+      return `https://wa.me/${NOMOR_WHATSAPP_ADMIN}?text=${encodeURIComponent(message)}`;
+    }
+
+    function shareAnimal(animal) {
+      const hargaFormatted = formatRupiah(animal.harga);
+      const baseUrl = window.location.origin + window.location.pathname;
+      const directLink = `${baseUrl}?kode=${encodeURIComponent(animal.kode)}#katalog`;
+      const shareText = `Pilihan Hewan Kurban - ${NAMA_USAHA}\n• Kode: ${animal.kode}\n• Jenis: ${animal.jenis} (${animal.ras})\n• Bobot: ${animal.bobot}\n• Harga: ${hargaFormatted}\n• Status: ${animal.status}\n\nLihat detail & foto:\n${directLink}`;
+
+      if (navigator.share) {
+        navigator.share({
+          title: `${animal.kode} - ${animal.ras}`,
+          text: shareText,
+          url: directLink
+        }).catch(() => {});
+      } else {
+        navigator.clipboard.writeText(shareText).then(() => {
+          const toast = document.getElementById("toastNotice");
+          toast.classList.remove("hidden");
+          setTimeout(() => toast.classList.add("hidden"), 2500);
+        });
+      }
     }
 
     function renderCatalog() {
-      const grid = document.getElementById("catalogGrid");
-      const emptyState = document.getElementById("emptyState");
-      const resultCounter = document.getElementById("resultCounter");
-      const items = getFilteredAndSortedItems();
+      const gridEl = document.getElementById("catalogGrid");
+      const emptyEl = document.getElementById("emptyState");
+      const resultCountEl = document.getElementById("resultCount");
+      const resetBtn = document.getElementById("resetAllBtn");
 
-      resultCounter.textContent = `Menampilkan ${items.length} ekor hewan kurban`;
+      let filtered = allAnimals.filter(item => {
+        const matchJenis = filterJenis === "Semua" || item.jenis.toLowerCase() === filterJenis.toLowerCase();
+        const matchStatus = filterStatus === "Semua" || item.status.toLowerCase() === filterStatus.toLowerCase();
+        const q = searchQuery.toLowerCase().trim();
+        const matchSearch = !q ||
+          item.kode.toLowerCase().includes(q) ||
+          item.bobot.toLowerCase().includes(q) ||
+          item.ras.toLowerCase().includes(q) ||
+          item.grade.toLowerCase().includes(q);
+        return matchJenis && matchStatus && matchSearch;
+      });
 
-      if (!items.length) {
-        grid.innerHTML = "";
-        emptyState.classList.remove("hidden");
+      if (sortBy === "price-asc") {
+        filtered.sort((a, b) => a.harga - b.harga);
+      } else if (sortBy === "price-desc") {
+        filtered.sort((a, b) => b.harga - a.harga);
+      }
+
+      resultCountEl.textContent = filtered.length;
+
+      const isFiltered = filterJenis !== "Semua" || filterStatus !== "Semua" || searchQuery !== "" || sortBy !== "default";
+      resetBtn.classList.toggle("hidden", !isFiltered);
+
+      if (filtered.length === 0) {
+        gridEl.innerHTML = "";
+        emptyEl.classList.remove("hidden");
         return;
       }
 
-      emptyState.classList.add("hidden");
-      grid.innerHTML = "";
+      emptyEl.classList.add("hidden");
 
-      items.forEach((item) => {
-        const photos = parsePhotoList(item.foto);
-        const coverPhoto = photos[0] || "https://via.placeholder.com/600x400?text=Foto+Hewan";
-        const isSold = String(item.status || "").trim().toLowerCase() === "terjual";
+      gridEl.innerHTML = filtered.map((animal) => {
+        const isTerjual = animal.status === "Terjual";
+        const isBooked = animal.status === "Booked";
+        const hasVideo = Boolean(getYoutubeEmbedUrl(animal.video));
 
-        const card = document.createElement("article");
-        card.className = "bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm hover:shadow-md transition flex flex-col justify-between";
+        let badgeClass = "bg-emerald-600 text-white";
+        if (isBooked) badgeClass = "bg-amber-500 text-slate-950";
+        if (isTerjual) badgeClass = "bg-rose-700 text-white";
 
-        card.innerHTML = `
-          <div>
-            <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden group cursor-pointer" data-open-modal="${item.kode}">
-              <img
-                src="${coverPhoto}"
-                alt="${item.ras || item.jenis}"
-                loading="lazy"
-                class="w-full h-full object-cover group-hover:scale-105 transition duration-300"
-              />
-              <span class="absolute top-3 left-3 bg-slate-900/75 text-white text-xs font-bold px-2.5 py-1 rounded-lg">
-                ${item.kode}
-              </span>
+        const cardOpacityClass = isTerjual ? "opacity-75 grayscale-[35%]" : "card-hover";
+        const hargaStr = formatRupiah(animal.harga);
+        const waUrl = buildWaOrderLink(animal);
+        const safeAnimalJson = JSON.stringify(animal).replace(/'/g, "'");
+
+        return `
+          <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm flex flex-col justify-between ${cardOpacityClass}">
+            <div>
+              <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden group cursor-pointer" onclick='openPhotoModal(${safeAnimalJson})'>
+                <img
+                  src="${animal.foto}"
+                  alt="${animal.kode} - ${animal.ras}"
+                  loading="lazy"
+                  onerror="this.src='https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80'"
+                  class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
+                />
+                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70"></div>
+
+                <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-md ${badgeClass}">
+                  ${animal.status}
+                </span>
+
+                <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-sm text-white font-bold text-xs tracking-wide">
+                  ${animal.kode}
+                </span>
+
+                ${hasVideo ? `
+                  <button type="button" onclick='event.stopPropagation(); openPhotoModal(${safeAnimalJson}, true)' class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold flex items-center gap-1 shadow">
+                    <span>▶ Lihat Video</span>
+                  </button>
+                ` : ""}
+
+                <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/90 text-slate-800 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition flex items-center gap-1 shadow">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6m-3-3h6m6 0a8 8 0 11-16 0 8 8 0 0116 0z" />
+                  </svg>
+                  Perbesar
+                </span>
+              </div>
+
+              <div class="p-4 sm:p-5">
+                <div class="flex items-center justify-between gap-2 mb-1.5">
+                  <span class="text-xs font-bold uppercase tracking-wider text-amber-700">${animal.jenis}</span>
+                  <span class="text-[11px] font-semibold px-2 py-0.5 rounded bg-emerald-50 text-[#064e3b] border border-emerald-200/80">
+                    ${animal.grade}
+                  </span>
+                </div>
+
+                <h2 class="text-lg font-extrabold text-slate-900 leading-snug">${animal.ras}</h2>
+                ${animal.keterangan ? `<p class="text-xs text-slate-500 mt-1 line-clamp-2">${animal.keterangan}</p>` : ""}
+
+                <div class="mt-3 pt-3 border-t border-slate-100 grid grid-cols-2 gap-2 text-xs">
+                  <div class="bg-slate-50 rounded-xl p-2.5">
+                    <span class="text-slate-400 block text-[11px]">Estimasi Bobot</span>
+                    <span class="font-bold text-slate-800 text-sm">${animal.bobot}</span>
+                  </div>
+                  <div class="bg-slate-50 rounded-xl p-2.5">
+                    <span class="text-slate-400 block text-[11px]">Kode Kandang</span>
+                    <span class="font-bold text-[#064e3b] text-sm">${animal.kode}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1">
+              <div class="mb-3 flex items-end justify-between gap-2">
+                <div>
+                  <span class="text-[11px] text-slate-400 font-medium block">Harga Kurban</span>
+                  <span class="text-xl font-extrabold text-[#064e3b]">${hargaStr}</span>
+                </div>
+                <button onclick='shareAnimal(${safeAnimalJson})' title="Bagikan detail hewan ini" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition flex items-center gap-1">
+                  <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
+                  </svg>
+                  <span>Bagikan</span>
+                </button>
+              </div>
+
               ${
-                photos.length > 1
-                  ? `<span class="absolute bottom-3 right-3 bg-black/75 text-amber-300 text-xs font-semibold px-2.5 py-1 rounded-full">
-                      ${photos.length} Foto
-                    </span>`
-                  : ""
+                isTerjual
+                  ? `<button disabled class="w-full py-3 px-4 rounded-xl bg-slate-200 text-slate-500 font-bold text-sm cursor-not-allowed flex items-center justify-center gap-2">
+                      <span>Sudah Terjual</span>
+                    </button>`
+                  : `<a href="${waUrl}" target="_blank" rel="noopener noreferrer" class="w-full py-3 px-4 rounded-xl ${isBooked ? 'bg-amber-600 hover:bg-amber-700' : 'bg-[#064e3b] hover:bg-emerald-950'} text-white font-bold text-sm shadow-sm transition flex items-center justify-center gap-2">
+                      <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
+                      <span>${isBooked ? 'Tanya Antrean (Booked)' : 'Pesan via WhatsApp'}</span>
+                    </a>`
               }
             </div>
-
-            <div class="p-4 space-y-2.5">
-              <div class="flex items-start justify-between gap-2">
-                <div>
-                  <p class="text-xs font-semibold uppercase tracking-wide text-[#064e3b]">${item.jenis}</p>
-                  <h3 class="text-base font-bold text-slate-900 leading-snug">${item.ras}</h3>
-                </div>
-                ${getStatusBadge(item.status)}
-              </div>
-
-              <div class="grid grid-cols-2 gap-2 text-xs bg-slate-50 rounded-xl p-2.5 border border-slate-100">
-                <div>
-                  <span class="text-slate-400 block">Bobot</span>
-                  <span class="font-semibold text-slate-700">${item.bobot}</span>
-                </div>
-                <div>
-                  <span class="text-slate-400 block">Grade</span>
-                  <span class="font-semibold text-slate-700">${item.grade}</span>
-                </div>
-              </div>
-
-              <p class="text-lg font-extrabold text-[#d97706] pt-0.5">
-                ${formatRupiah(item.harga)}
-              </p>
-            </div>
-          </div>
-
-          <div class="px-4 pb-4 pt-1 flex items-center gap-2">
-            <button
-              type="button"
-              data-open-modal="${item.kode}"
-              class="px-3 py-2 rounded-xl border border-slate-300 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition cursor-pointer"
-            >
-              Galeri (${photos.length || 1})
-            </button>
-            <a
-              href="${buildWhatsAppUrl(item)}"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="flex-1 text-center py-2 px-3 rounded-xl text-xs sm:text-sm font-semibold transition ${
-                isSold
-                  ? "bg-slate-200 text-slate-500 pointer-events-none"
-                  : "bg-[#064e3b] hover:bg-emerald-900 text-white"
-              }"
-            >
-              ${isSold ? "Sudah Terjual" : "Pesan via WhatsApp"}
-            </a>
-          </div>
+          </article>
         `;
-
-        card.querySelectorAll("[data-open-modal]").forEach((el) => {
-          el.addEventListener("click", () => openPhotoModal(item));
-        });
-
-        grid.appendChild(card);
-      });
+      }).join("");
     }
 
-    // =========================================================================
-    // MODAL MULTI-FOTO
-    // =========================================================================
-    function renderModalPhoto() {
-      if (!modalPhotos.length) return;
-      modalIndex = ((modalIndex % modalPhotos.length) + modalPhotos.length) % modalPhotos.length;
-
-      const mainImg = document.getElementById("modalMainImage");
-      const counter = document.getElementById("modalPhotoCounter");
-      const thumbs = document.getElementById("modalThumbnails");
-      const prevBtn = document.getElementById("prevPhotoBtn");
-      const nextBtn = document.getElementById("nextPhotoBtn");
-
-      mainImg.src = modalPhotos[modalIndex];
-      counter.textContent = `Foto ${modalIndex + 1} dari ${modalPhotos.length}`;
-
-      const hasMultiple = modalPhotos.length > 1;
-      prevBtn.classList.toggle("hidden", !hasMultiple);
-      nextBtn.classList.toggle("hidden", !hasMultiple);
-
-      thumbs.innerHTML = modalPhotos
-        .map((url, idx) => {
-          const active = idx === modalIndex;
-          return `
-            <button
-              type="button"
-              data-thumb-idx="${idx}"
-              aria-label="Lihat foto ke-${idx + 1}"
-              class="w-16 h-16 rounded-xl overflow-hidden border-2 shrink-0 transition cursor-pointer ${
-                active ? "border-[#d97706] ring-2 ring-amber-300" : "border-slate-200 opacity-70 hover:opacity-100"
-              }"
-            >
-              <img src="${url}" alt="Thumbnail ${idx + 1}" class="w-full h-full object-cover" />
-            </button>
-          `;
-        })
-        .join("");
-
-      thumbs.querySelectorAll("[data-thumb-idx]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          modalIndex = Number(btn.getAttribute("data-thumb-idx"));
-          renderModalPhoto();
-        });
-      });
+    function getYoutubeEmbedUrl(url) {
+      if (!url) return "";
+      const trimmed = url.trim();
+      const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (match && match[1]) {
+        return `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0`;
+      }
+      return "";
     }
 
-    function openPhotoModal(item) {
-      activeModalItem = item;
-      const parsed = parsePhotoList(item.foto);
-      modalPhotos = parsed.length ? parsed : ["https://via.placeholder.com/800x600?text=Foto+Hewan"];
-      modalIndex = 0;
+    function openPhotoModal(animal, startWithVideo = false) {
+      const modal = document.getElementById("photoModal");
+      const isTerjual = animal.status === "Terjual";
+      const isBooked = animal.status === "Booked";
+      currentModalVideoEmbed = getYoutubeEmbedUrl(animal.video);
 
-      document.getElementById("modalTitle").textContent = `${item.kode} - ${item.ras || item.jenis}`;
-      document.getElementById("modalSubtitle").textContent = `${item.bobot} | ${item.grade} | ${formatRupiah(item.harga)}`;
+      document.getElementById("modalImage").src = animal.foto;
+      document.getElementById("modalKode").textContent = animal.kode;
+      document.getElementById("modalGrade").textContent = animal.grade;
+      document.getElementById("modalTitle").textContent = `${animal.jenis} - ${animal.ras}`;
+      document.getElementById("modalSpecs").textContent = `Estimasi Bobot: ${animal.bobot}`;
+      document.getElementById("modalPrice").textContent = formatRupiah(animal.harga);
 
-      const waBtn = document.getElementById("modalWaBtn");
-      waBtn.href = buildWhatsAppUrl(item);
-
-      const videoLink = document.getElementById("modalVideoLink");
-      if (item.video && item.video.trim()) {
-        videoLink.href = item.video.trim();
-        videoLink.classList.remove("hidden");
+      const noteEl = document.getElementById("modalNote");
+      if (animal.keterangan) {
+        noteEl.textContent = animal.keterangan;
+        noteEl.classList.remove("hidden");
       } else {
-        videoLink.classList.add("hidden");
+        noteEl.classList.add("hidden");
       }
 
-      renderModalPhoto();
-      document.getElementById("photoModal").classList.remove("hidden");
+      const toggleBtn = document.getElementById("modalToggleMediaBtn");
+      if (currentModalVideoEmbed) {
+        toggleBtn.classList.remove("hidden");
+      } else {
+        toggleBtn.classList.add("hidden");
+      }
+
+      setModalMediaMode(Boolean(startWithVideo && currentModalVideoEmbed));
+
+      const badge = document.getElementById("modalBadge");
+      badge.textContent = animal.status;
+      badge.className = "absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow ";
+      if (isTerjual) badge.className += "bg-rose-700 text-white";
+      else if (isBooked) badge.className += "bg-amber-500 text-slate-950";
+      else badge.className += "bg-emerald-600 text-white";
+
+      const waBtn = document.getElementById("modalWaBtn");
+      if (isTerjual) {
+        waBtn.removeAttribute("href");
+        waBtn.className = "inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-200 text-slate-500 cursor-not-allowed pointer-events-none";
+        waBtn.textContent = "Sudah Terjual";
+      } else {
+        waBtn.href = buildWaOrderLink(animal);
+        waBtn.className = "inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#064e3b] hover:bg-emerald-950 text-white transition";
+        waBtn.textContent = "Pesan via WhatsApp";
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function setModalMediaMode(showVideo) {
+      isShowingVideo = showVideo;
+      const imgEl = document.getElementById("modalImage");
+      const videoWrap = document.getElementById("modalVideoWrapper");
+      const iframeEl = document.getElementById("modalVideoIframe");
+      const toggleBtn = document.getElementById("modalToggleMediaBtn");
+
+      if (showVideo && currentModalVideoEmbed) {
+        imgEl.classList.add("hidden");
+        videoWrap.classList.remove("hidden");
+        iframeEl.src = currentModalVideoEmbed;
+        toggleBtn.textContent = "🖼️ Lihat Foto";
+      } else {
+        iframeEl.src = "";
+        videoWrap.classList.add("hidden");
+        imgEl.classList.remove("hidden");
+        toggleBtn.textContent = "▶ Putar Video";
+      }
+    }
+
+    function toggleModalMedia() {
+      setModalMediaMode(!isShowingVideo);
     }
 
     function closePhotoModal() {
-      document.getElementById("photoModal").classList.add("hidden");
-      activeModalItem = null;
+      const modal = document.getElementById("photoModal");
+      document.getElementById("modalVideoIframe").src = "";
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
     }
 
-    // =========================================================================
-    // MUAT DATA & EVENT LISTENER
-    // =========================================================================
-    async function loadData() {
-      try {
-        if (CONFIG.csvUrl && CONFIG.csvUrl.trim() !== "") {
-          const res = await fetch(`${CONFIG.csvUrl}${CONFIG.csvUrl.includes("?") ? "&" : "?"}_t=${Date.now()}`);
-          if (!res.ok) throw new Error("Gagal mengambil CSV");
-          const csvText = await res.text();
-          const parsed = parseCSV(csvText);
-          allItems = parsed.length ? parsed : FALLBACK_DATA;
-        } else {
-          allItems = FALLBACK_DATA;
-        }
-      } catch (err) {
-        console.warn("Memakai data cadangan:", err);
-        allItems = FALLBACK_DATA;
-      }
+    document.querySelectorAll(".jenis-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".jenis-btn").forEach(b => {
+          b.className = "jenis-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200";
+        });
+        btn.className = "jenis-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-[#064e3b] text-white shadow-sm";
+        filterJenis = btn.dataset.jenis;
+        renderCatalog();
+      });
+    });
 
-      updateStats(allItems);
+    document.querySelectorAll(".status-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".status-btn").forEach(b => {
+          b.className = "status-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200";
+        });
+        btn.className = "status-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-amber-600 text-white shadow-sm";
+        filterStatus = btn.dataset.status;
+        renderCatalog();
+      });
+    });
+
+    document.getElementById("searchInput").addEventListener("input", (e) => {
+      searchQuery = e.target.value;
+      document.getElementById("clearSearchBtn").classList.toggle("hidden", searchQuery === "");
       renderCatalog();
-      updateTimestampBadge();
+    });
+
+    document.getElementById("sortSelect").addEventListener("change", (e) => {
+      sortBy = e.target.value;
+      renderCatalog();
+    });
+
+    function clearSearch() {
+      document.getElementById("searchInput").value = "";
+      searchQuery = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      renderCatalog();
     }
 
-    document.getElementById("refreshBtn").addEventListener("click", loadData);
-    document.getElementById("searchInput").addEventListener("input", renderCatalog);
-    document.getElementById("jenisFilter").addEventListener("change", renderCatalog);
-    document.getElementById("statusFilter").addEventListener("change", renderCatalog);
-    document.getElementById("sortSelect").addEventListener("change", renderCatalog);
+    function resetAllFilters() {
+      filterJenis = "Semua";
+      filterStatus = "Semua";
+      searchQuery = "";
+      sortBy = "default";
 
-    document.getElementById("closeModalBtn").addEventListener("click", closePhotoModal);
-    document.getElementById("prevPhotoBtn").addEventListener("click", () => {
-      modalIndex--;
-      renderModalPhoto();
-    });
-    document.getElementById("nextPhotoBtn").addEventListener("click", () => {
-      modalIndex++;
-      renderModalPhoto();
-    });
+      document.getElementById("searchInput").value = "";
+      document.getElementById("clearSearchBtn").classList.add("hidden");
+      document.getElementById("sortSelect").value = "default";
 
-    document.getElementById("photoModal").addEventListener("click", (e) => {
-      if (e.target.id === "photoModal") closePhotoModal();
-    });
+      document.querySelectorAll(".jenis-btn").forEach(b => {
+        b.className = b.dataset.jenis === "Semua"
+          ? "jenis-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-[#064e3b] text-white shadow-sm"
+          : "jenis-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+
+      document.querySelectorAll(".status-btn").forEach(b => {
+        b.className = b.dataset.status === "Semua"
+          ? "status-btn active px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-amber-600 text-white shadow-sm"
+          : "status-btn px-3.5 py-2 rounded-xl text-xs sm:text-sm font-semibold transition bg-slate-100 text-slate-700 hover:bg-slate-200";
+      });
+
+      renderCatalog();
+    }
 
     document.addEventListener("keydown", (e) => {
-      const isOpen = !document.getElementById("photoModal").classList.contains("hidden");
-      if (!isOpen) return;
       if (e.key === "Escape") closePhotoModal();
-      if (e.key === "ArrowLeft") {
-        modalIndex--;
-        renderModalPhoto();
-      }
-      if (e.key === "ArrowRight") {
-        modalIndex++;
-        renderModalPhoto();
-      }
     });
 
-    // Jalankan saat halaman dimuat
-    loadData();
+    initBranding();
+    loadCatalogData();
   </script>
 </body>
 </html>
