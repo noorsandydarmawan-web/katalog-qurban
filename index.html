@@ -402,16 +402,24 @@
     </div>
   </footer>
 
-  <!-- MODAL / POP-UP DETAIL FOTO -->
+  <!-- MODAL / POP-UP DETAIL FOTO & VIDEO -->
   <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" onclick="closePhotoModal(event)">
     <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all" onclick="event.stopPropagation()">
       <div class="relative bg-slate-900">
+        <!-- Container Foto -->
         <img id="modalImage" src="" alt="Detail Hewan Kurban" class="w-full max-h-[60vh] object-contain mx-auto" />
-        <button onclick="closePhotoModal()" class="absolute top-3 right-3 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition" aria-label="Tutup">
+        
+        <!-- Container Pemutar Video Embed (Muncul saat mode video aktif) -->
+        <div id="modalVideoWrapper" class="hidden w-full aspect-video bg-black">
+          <iframe id="modalVideoIframe" class="w-full h-full" src="" title="Video Hewan Kurban" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+
+        <button onclick="closePhotoModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition" aria-label="Tutup">
           ✕
         </button>
-        <span id="modalBadge" class="absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow"></span>
+        <span id="modalBadge" class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow"></span>
       </div>
+
       <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div class="flex items-center gap-2">
@@ -428,9 +436,9 @@
             <p id="modalPrice" class="text-xl font-extrabold text-[#064e3b]"></p>
           </div>
           <div class="flex items-center gap-2">
-            <a id="modalVideoBtn" href="#" target="_blank" rel="noopener noreferrer" class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-amber-100 hover:bg-amber-200 text-amber-900 transition">
-              ▶ Video
-            </a>
+            <button type="button" id="modalToggleMediaBtn" onclick="toggleModalMedia()" class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-amber-100 hover:bg-amber-200 text-amber-900 transition">
+              ▶ Putar Video
+            </button>
             <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition">
               Pesan via WhatsApp
             </a>
@@ -782,9 +790,9 @@
                 </span>
 
                 ${hasVideo ? `
-                  <a href="${animal.video}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()" class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold flex items-center gap-1 shadow">
+                  <button type="button" onclick='event.stopPropagation(); openPhotoModal(${safeAnimalJson}, true)' class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold flex items-center gap-1 shadow">
                     <span>▶ Lihat Video</span>
-                  </a>
+                  </button>
                 ` : ""}
 
                 <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/90 text-slate-800 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition flex items-center gap-1 shadow">
@@ -849,12 +857,26 @@
       }).join("");
     }
 
-    // MODAL DETAIL FOTO
-    function openPhotoModal(animal) {
+    let currentModalVideoEmbed = "";
+    let isShowingVideo = false;
+
+    // KONVERSI LINK YOUTUBE / SHORTS KE FORMAT EMBED
+    function getYoutubeEmbedUrl(url) {
+      if (!url) return "";
+      const trimmed = url.trim();
+      const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/)|youtu\.be\/)([a-zA-Z0-9_-]{11})/);
+      if (match && match[1]) {
+        return `https://www.youtube.com/embed/${match[1]}?autoplay=1&rel=0`;
+      }
+      return "";
+    }
+    
+    // MODAL DETAIL FOTO & VIDEO
+    function openPhotoModal(animal, startWithVideo = false) {
       const modal = document.getElementById("photoModal");
       const isTerjual = animal.status === "Terjual";
       const isBooked = animal.status === "Booked";
-      const hasVideo = animal.video && animal.video.startsWith("http");
+      currentModalVideoEmbed = getYoutubeEmbedUrl(animal.video);
 
       document.getElementById("modalImage").src = animal.foto;
       document.getElementById("modalKode").textContent = animal.kode;
@@ -871,6 +893,69 @@
         noteEl.classList.add("hidden");
       }
 
+      const toggleBtn = document.getElementById("modalToggleMediaBtn");
+      if (currentModalVideoEmbed) {
+        toggleBtn.classList.remove("hidden");
+      } else {
+        toggleBtn.classList.add("hidden");
+      }
+// Set tampilan awal (Video jika diklik dari tombol "Lihat Video", atau Foto jika diklik dari gambar)
+      setModalMediaMode(Boolean(startWithVideo && currentModalVideoEmbed));
+
+      const badge = document.getElementById("modalBadge");
+      badge.textContent = animal.status;
+      badge.className = "absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow ";
+      if (isTerjual) badge.className += "bg-rose-700 text-white";
+      else if (isBooked) badge.className += "bg-amber-500 text-slate-950";
+      else badge.className += "bg-emerald-600 text-white";
+
+      const waBtn = document.getElementById("modalWaBtn");
+      if (isTerjual) {
+        waBtn.removeAttribute("href");
+        waBtn.className = "inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-200 text-slate-500 cursor-not-allowed pointer-events-none";
+        waBtn.textContent = "Sudah Terjual";
+      } else {
+        waBtn.href = buildWaOrderLink(animal);
+        waBtn.className = "inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#064e3b] hover:bg-emerald-950 text-white transition";
+        waBtn.textContent = "Pesan via WhatsApp";
+      }
+
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      document.body.style.overflow = "hidden";
+    }
+
+    function setModalMediaMode(showVideo) {
+      isShowingVideo = showVideo;
+      const imgEl = document.getElementById("modalImage");
+      const videoWrap = document.getElementById("modalVideoWrapper");
+      const iframeEl = document.getElementById("modalVideoIframe");
+      const toggleBtn = document.getElementById("modalToggleMediaBtn");
+
+      if (showVideo && currentModalVideoEmbed) {
+        imgEl.classList.add("hidden");
+        videoWrap.classList.remove("hidden");
+        iframeEl.src = currentModalVideoEmbed;
+        toggleBtn.textContent = "🖼️ Lihat Foto";
+      } else {
+        iframeEl.src = ""; // Hentikan video saat kembali ke foto
+        videoWrap.classList.add("hidden");
+        imgEl.classList.remove("hidden");
+        toggleBtn.textContent = "▶ Putar Video";
+      }
+    }
+
+    function toggleModalMedia() {
+      setModalMediaMode(!isShowingVideo);
+    }
+
+    function closePhotoModal() {
+      const modal = document.getElementById("photoModal");
+      document.getElementById("modalVideoIframe").src = ""; // Pastikan suara video berhenti saat pop-up ditutup
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+      document.body.style.overflow = "";
+    }
       const videoBtn = document.getElementById("modalVideoBtn");
       if (hasVideo) {
         videoBtn.href = animal.video;
