@@ -257,7 +257,7 @@
         <p class="text-sm text-slate-600">
           Menampilkan <span id="resultCount" class="font-bold text-[#064e3b]">0</span> ekor hewan kurban
         </p>
-        <span id="lastUpdatedBadge" class="hidden sm:inline-flex items-center gap-1 text-[11px] text-slate-500 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
+        <span id="lastUpdatedBadge" class="inline-flex items-center gap-1 text-[11px] text-slate-500 bg-white border border-slate-200 px-2.5 py-0.5 rounded-full">
           <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
           <span id="lastUpdatedText">Sinkron</span>
         </span>
@@ -408,7 +408,7 @@
       <div class="relative bg-slate-900">
         <!-- Container Foto -->
         <img id="modalImage" src="" alt="Detail Hewan Kurban" class="w-full max-h-[60vh] object-contain mx-auto" />
-        
+
         <!-- Container Pemutar Video Embed (Muncul saat mode video aktif) -->
         <div id="modalVideoWrapper" class="hidden w-full aspect-video bg-black">
           <iframe id="modalVideoIframe" class="w-full h-full" src="" title="Video Hewan Kurban" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
@@ -452,15 +452,14 @@
     // =========================================================================
     // KONFIGURASI UTAMA (MUDAH DIEDIT DARI HP)
     // =========================================================================
-    const NAMA_USAHA = "Domba Garut Cijantung"; // Nama kandang/usaha Anda
-    const LOGO_FILE = "logo.jpg"; // Sesuaikan dengan nama file logo di GitHub (misal: "logo.jpg" atau "logo.png")
-    const NOMOR_WHATSAPP_ADMIN = "6287868966300"; // Format 628xxx (tanpa tanda + atau spasi)
+    const NAMA_USAHA = "Domba Garut Cijantung";
+    const LOGO_FILE = "logo.jpg";
+    const NOMOR_WHATSAPP_ADMIN = "6287868966300";
     const ALAMAT_KANDANG = "Area Cijantung / Pasar Rebo, Jakarta Timur. Silakan hubungi admin untuk jadwal kunjungan & share lokasi tepat.";
     const LINK_GOOGLE_MAPS = "https://maps.google.com/?q=Cijantung+Pasar+Rebo+Jakarta+Timur";
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe5-Pm32M-fDki_mFpItR9VNrwP5MZxtxpmTlsCmV3DbmoVCIIRDom-YpiNa0PAbNGggWUsc5Rc9Vl/pub?gid=0&single=true&output=csv";
     // =========================================================================
 
-    // DATA DUMMY FALLBACK (JIKA OFFLINE / GAGAL FETCH)
     const DUMMY_ANIMALS = [
       {
         kode: "SP-01",
@@ -488,14 +487,14 @@
       }
     ];
 
-    // STATE APLIKASI
     let allAnimals = [];
     let filterJenis = "Semua";
     let filterStatus = "Semua";
     let searchQuery = "";
     let sortBy = "default";
+    let currentModalVideoEmbed = "";
+    let isShowingVideo = false;
 
-    // INISIALISASI BRAND, LOGO & LINK UMUM
     function initBranding() {
       document.title = `${NAMA_USAHA} | Katalog Hewan Kurban`;
       document.getElementById("navBrandName").textContent = NAMA_USAHA;
@@ -505,7 +504,6 @@
       document.getElementById("mapsBtn").href = LINK_GOOGLE_MAPS;
       document.getElementById("currentYear").textContent = new Date().getFullYear();
 
-      // Set gambar logo dari variabel konfigurasi
       document.getElementById("navLogoImg").src = LOGO_FILE;
       document.getElementById("heroLogoImg").src = LOGO_FILE;
       document.getElementById("footerLogoImg").src = LOGO_FILE;
@@ -517,7 +515,6 @@
       document.getElementById("heroWaBtn").href = waLink;
       document.getElementById("surveiWaBtn").href = `https://wa.me/${NOMOR_WHATSAPP_ADMIN}?text=${surveiMsg}`;
 
-      // Jika URL dibuka dengan parameter ?kode=SP-01, otomatis isi kolom pencarian
       const urlParams = new URLSearchParams(window.location.search);
       const kodeParam = urlParams.get("kode");
       if (kodeParam) {
@@ -527,7 +524,6 @@
       }
     }
 
-    // FORMAT RUPIAH
     function formatRupiah(angka) {
       const num = Number(String(angka).replace(/[^0-9]/g, "")) || 0;
       return new Intl.NumberFormat("id-ID", {
@@ -538,7 +534,6 @@
       }).format(num);
     }
 
-    // KONVERSI LINK GOOGLE DRIVE JIKA DIPAKAI DI KOLOM FOTO
     function formatImageUrl(url) {
       if (!url) return "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80";
       const trimmed = url.trim();
@@ -549,7 +544,6 @@
       return trimmed;
     }
 
-    // PARSER CSV HANDAL (Aman dari karakter baris baru)
     function parseCSV(csvText) {
       const rows = [];
       let row = [];
@@ -630,7 +624,6 @@
       return "Ready";
     }
 
-    // LOAD DATA DARI GOOGLE SHEETS ATAU FALLBACK DUMMY
     async function loadCatalogData(isManualRefresh = false) {
       const loadingEl = document.getElementById("loadingState");
       const gridEl = document.getElementById("catalogGrid");
@@ -654,7 +647,6 @@
           allAnimals = parsed.length > 0 ? parsed : [...DUMMY_ANIMALS];
           demoBanner.classList.add("hidden");
 
-          // Update waktu sinkronisasi terakhir
           const now = new Date();
           const jam = now.toLocaleTimeString("id-ID", { hour: "2-digit", minute: "2-digit" });
           document.getElementById("lastUpdatedText").textContent = `Update pukul ${jam} WIB`;
@@ -673,7 +665,6 @@
       }
     }
 
-    // HITUNG STATISTIK REAL-TIME
     function updateStats() {
       const readyCount = allAnimals.filter(a => a.status === "Ready").length;
       const bookedCount = allAnimals.filter(a => a.status === "Booked").length;
@@ -684,7 +675,6 @@
       document.getElementById("statTerjual").textContent = terjualCount;
     }
 
-    // BUILD LINK WHATSAPP PRE-FILLED
     function buildWaOrderLink(animal) {
       const hargaFormatted = formatRupiah(animal.harga);
       const jenisLengkap = animal.ras && animal.ras.toLowerCase() !== animal.jenis.toLowerCase()
@@ -694,7 +684,6 @@
       return `https://wa.me/${NOMOR_WHATSAPP_ADMIN}?text=${encodeURIComponent(message)}`;
     }
 
-    // BAGIKAN SATU EKOR HEWAN (UNTUK KELUARGA / PATUNGAN)
     function shareAnimal(animal) {
       const hargaFormatted = formatRupiah(animal.harga);
       const baseUrl = window.location.origin + window.location.pathname;
@@ -716,7 +705,6 @@
       }
     }
 
-    // RENDER KATALOG PRODUK
     function renderCatalog() {
       const gridEl = document.getElementById("catalogGrid");
       const emptyEl = document.getElementById("emptyState");
@@ -757,7 +745,7 @@
       gridEl.innerHTML = filtered.map((animal) => {
         const isTerjual = animal.status === "Terjual";
         const isBooked = animal.status === "Booked";
-        const hasVideo = animal.video && animal.video.startsWith("http");
+        const hasVideo = Boolean(getYoutubeEmbedUrl(animal.video));
 
         let badgeClass = "bg-emerald-600 text-white";
         if (isBooked) badgeClass = "bg-amber-500 text-slate-950";
@@ -857,10 +845,6 @@
       }).join("");
     }
 
-    let currentModalVideoEmbed = "";
-    let isShowingVideo = false;
-
-    // KONVERSI LINK YOUTUBE / SHORTS KE FORMAT EMBED
     function getYoutubeEmbedUrl(url) {
       if (!url) return "";
       const trimmed = url.trim();
@@ -870,8 +854,7 @@
       }
       return "";
     }
-    
-    // MODAL DETAIL FOTO & VIDEO
+
     function openPhotoModal(animal, startWithVideo = false) {
       const modal = document.getElementById("photoModal");
       const isTerjual = animal.status === "Terjual";
@@ -899,7 +882,7 @@
       } else {
         toggleBtn.classList.add("hidden");
       }
-// Set tampilan awal (Video jika diklik dari tombol "Lihat Video", atau Foto jika diklik dari gambar)
+
       setModalMediaMode(Boolean(startWithVideo && currentModalVideoEmbed));
 
       const badge = document.getElementById("modalBadge");
@@ -938,7 +921,7 @@
         iframeEl.src = currentModalVideoEmbed;
         toggleBtn.textContent = "🖼️ Lihat Foto";
       } else {
-        iframeEl.src = ""; // Hentikan video saat kembali ke foto
+        iframeEl.src = "";
         videoWrap.classList.add("hidden");
         imgEl.classList.remove("hidden");
         toggleBtn.textContent = "▶ Putar Video";
@@ -951,50 +934,12 @@
 
     function closePhotoModal() {
       const modal = document.getElementById("photoModal");
-      document.getElementById("modalVideoIframe").src = ""; // Pastikan suara video berhenti saat pop-up ditutup
-      modal.classList.add("hidden");
-      modal.classList.remove("flex");
-      document.body.style.overflow = "";
-    }
-      const videoBtn = document.getElementById("modalVideoBtn");
-      if (hasVideo) {
-        videoBtn.href = animal.video;
-        videoBtn.classList.remove("hidden");
-      } else {
-        videoBtn.classList.add("hidden");
-      }
-
-      const badge = document.getElementById("modalBadge");
-      badge.textContent = animal.status;
-      badge.className = "absolute top-3 left-3 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow ";
-      if (isTerjual) badge.className += "bg-rose-700 text-white";
-      else if (isBooked) badge.className += "bg-amber-500 text-slate-950";
-      else badge.className += "bg-emerald-600 text-white";
-
-      const waBtn = document.getElementById("modalWaBtn");
-      if (isTerjual) {
-        waBtn.removeAttribute("href");
-        waBtn.className = "inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-200 text-slate-500 cursor-not-allowed pointer-events-none";
-        waBtn.textContent = "Sudah Terjual";
-      } else {
-        waBtn.href = buildWaOrderLink(animal);
-        waBtn.className = "inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#064e3b] hover:bg-emerald-950 text-white transition";
-        waBtn.textContent = "Pesan via WhatsApp";
-      }
-
-      modal.classList.remove("hidden");
-      modal.classList.add("flex");
-      document.body.style.overflow = "hidden";
-    }
-
-    function closePhotoModal() {
-      const modal = document.getElementById("photoModal");
+      document.getElementById("modalVideoIframe").src = "";
       modal.classList.add("hidden");
       modal.classList.remove("flex");
       document.body.style.overflow = "";
     }
 
-    // EVENT LISTENERS FILTER & SEARCH
     document.querySelectorAll(".jenis-btn").forEach(btn => {
       btn.addEventListener("click", () => {
         document.querySelectorAll(".jenis-btn").forEach(b => {
@@ -1064,7 +1009,6 @@
       if (e.key === "Escape") closePhotoModal();
     });
 
-    // JALANKAN SAAT HALAMAN DIBUKA
     initBranding();
     loadCatalogData();
   </script>
