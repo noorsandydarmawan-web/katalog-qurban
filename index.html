@@ -68,7 +68,7 @@
           </svg>
         </div>
         <div>
-          <span id="navBrandName" class="font-extrabold text-base sm:text-lg tracking-tight block leading-none">[NAMA KANDANG/USAHA ANDA]</span>
+          <span id="navBrandName" class="font-extrabold text-base sm:text-lg tracking-tight block leading-none">Kandang Berkah Kurban</span>
           <span class="text-[11px] text-amber-300 font-medium tracking-wide">Katalog Kurban Resmi</span>
         </div>
       </div>
@@ -94,10 +94,10 @@
       <div class="max-w-3xl">
         <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-950/70 border border-amber-500/40 text-amber-300 text-xs font-semibold mb-4">
           <span class="w-2 h-2 rounded-full bg-amber-400 animate-pulse"></span>
-          <span>Sehat, Terawat, Bebas PMK &amp; Sesuai Syariat</span>
+          <span>Sehat, Terawat, Bebas PMK & Sesuai Syariat</span>
         </div>
         <h1 id="heroBrandName" class="text-3xl sm:text-5xl font-extrabold tracking-tight leading-tight text-white">
-          [NAMA KANDANG/USAHA ANDA]
+          Kandang Berkah Kurban
         </h1>
         <p id="heroSubtitle" class="mt-3 sm:mt-4 text-emerald-100/90 text-sm sm:text-lg leading-relaxed max-w-2xl">
           Pilih hewan kurban terbaik langsung dari kandang dengan transparansi bobot, foto asli tiap ekor, gratis perawatan hingga hari H, serta layanan antar amanah.
@@ -106,7 +106,7 @@
         <div class="mt-6 flex flex-wrap items-center gap-3">
           <a id="heroWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-amber-600 hover:bg-amber-700 text-white font-bold px-5 py-3 rounded-xl shadow-lg shadow-amber-900/30 transition transform hover:-translate-y-0.5 text-sm sm:text-base">
             <svg class="w-5 h-5 fill-current" viewBox="0 0 24 24"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824z"/></svg>
-            <span>Konsultasi &amp; Survei Kandang</span>
+            <span>Konsultasi & Survei Kandang</span>
           </a>
           <a href="#katalog" class="inline-flex items-center gap-2 bg-white/10 hover:bg-white/20 border border-white/20 text-white font-semibold px-5 py-3 rounded-xl transition text-sm sm:text-base">
             <span>Lihat Katalog Hewan</span>
@@ -149,11 +149,11 @@
     </div>
   </header>
 
-  <!-- DATA SOURCE NOTICE BANNER (Muncul hanya saat pakai data dummy) -->
+  <!-- DATA SOURCE NOTICE BANNER -->
   <div id="demoBanner" class="hidden bg-amber-50 border-b border-amber-200 text-amber-900 text-xs sm:text-sm">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-2">
       <p>
-        <strong class="font-semibold">Mode Pratinjau (Data Contoh):</strong> Link CSV Google Sheets belum diisi. Data di bawah adalah 6 contoh hewan bawaan.
+        <strong class="font-semibold">Mode Pratinjau (Data Contoh):</strong> Gagal memuat data Google Sheets. Menampilkan data contoh bawaan.
       </p>
       <button onclick="document.getElementById('demoBanner').classList.add('hidden')" class="text-amber-700 hover:text-amber-950 font-bold px-2">✕</button>
     </div>
@@ -256,11 +256,11 @@
   <footer class="bg-[#064e3b] text-emerald-100 border-t border-emerald-800 mt-12">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-left">
       <div>
-        <p id="footerBrandName" class="font-bold text-white text-base">[NAMA KANDANG/USAHA ANDA]</p>
+        <p id="footerBrandName" class="font-bold text-white text-base">Kandang Berkah Kurban</p>
         <p class="text-xs text-emerald-200/80 mt-0.5">Melayani Ibadah Kurban dengan Amanah, Sehat, dan Sesuai Syariat Islam.</p>
       </div>
       <p class="text-xs text-emerald-300/75">
-        &copy; <span id="currentYear"></span> Hak Cipta Dilindungi. Update Stok Real-Time.
+        © <span id="currentYear"></span> Hak Cipta Dilindungi. Update Stok Real-Time.
       </p>
     </div>
   </footer>
@@ -301,7 +301,7 @@
     // =========================================================================
     const NAMA_USAHA = "Kandang Berkah Kurban"; // Ganti dengan nama kandang/usaha Anda
     const NOMOR_WHATSAPP_ADMIN = "6281234567890"; // Format 628xxx (tanpa tanda + atau spasi)
-    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe5-Pm32M-fDki_mFpItR9VNrwP5MZxtxpmTlsCmV3DbmoVCIIRDom-YpiNa0PAbNGggWUsc5Rc9Vl/pub?gid=0&single=true&output=csv";  // Tempel link CSV publik Google Sheets di sini (kosongkan untuk melihat data contoh)
+    const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe5-Pm32M-fDki_mFpItR9VNrwP5MZxtxpmTlsCmV3DbmoVCIIRDom-YpiNa0PAbNGggWUsc5Rc9Vl/pub?gid=0&single=true&output=csv";
     // =========================================================================
 
     // DATA DUMMY FALLBACK (6 EKOR HEWAN CONTOH)
@@ -400,7 +400,18 @@
       }).format(num);
     }
 
-    // PARSER CSV HANDAL (Mendukung tanda kutip & koma di dalam kolom)
+    // KONVERSI LINK GOOGLE DRIVE JIKA DIPAKAI DI KOLOM FOTO
+    function formatImageUrl(url) {
+      if (!url) return "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80";
+      const trimmed = url.trim();
+      const driveMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
+      if (trimmed.includes("drive.google.com") && driveMatch && driveMatch[1]) {
+        return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
+      }
+      return trimmed;
+    }
+
+    // PARSER CSV HANDAL (Aman dari karakter baris baru)
     function parseCSV(csvText) {
       const rows = [];
       let row = [];
@@ -421,16 +432,17 @@
         } else if (char === "," && !inQuotes) {
           row.push(current.trim());
           current = "";
-        } else if ((char === "
-" || (char === "
-" && nextChar === "
-")) && !inQuotes) {
+        } else if ((char === "\n" || (char === "\r" && nextChar === "\n")) && !inQuotes) {
           row.push(current.trim());
           if (row.some(cell => cell !== "")) rows.push(row);
           row = [];
           current = "";
-          if (char === "
-") i++;
+          if (char === "\r") i++;
+        } else if (char === "\r" && !inQuotes) {
+          row.push(current.trim());
+          if (row.some(cell => cell !== "")) rows.push(row);
+          row = [];
+          current = "";
         } else {
           current += char;
         }
@@ -458,7 +470,7 @@
           grade: obj.grade || obj.kelas || "Standar",
           harga: parseInt(rawHarga, 10) || 0,
           status: normalizeStatus(obj.status || "Ready"),
-          foto: obj.foto || "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80"
+          foto: formatImageUrl(obj.foto)
         };
       });
     }
@@ -543,7 +555,6 @@
       const resultCountEl = document.getElementById("resultCount");
       const resetBtn = document.getElementById("resetAllBtn");
 
-      // Filter
       let filtered = allAnimals.filter(item => {
         const matchJenis = filterJenis === "Semua" || item.jenis.toLowerCase() === filterJenis.toLowerCase();
         const matchStatus = filterStatus === "Semua" || item.status.toLowerCase() === filterStatus.toLowerCase();
@@ -555,7 +566,6 @@
         return matchJenis && matchStatus && matchSearch;
       });
 
-      // Sort
       if (sortBy === "price-asc") {
         filtered.sort((a, b) => a.harga - b.harga);
       } else if (sortBy === "price-desc") {
@@ -564,7 +574,6 @@
 
       resultCountEl.textContent = filtered.length;
 
-      // Toggle tombol reset filter
       const isFiltered = filterJenis !== "Semua" || filterStatus !== "Semua" || searchQuery !== "" || sortBy !== "default";
       resetBtn.classList.toggle("hidden", !isFiltered);
 
@@ -576,7 +585,7 @@
 
       emptyEl.classList.add("hidden");
 
-      gridEl.innerHTML = filtered.map((animal, index) => {
+      gridEl.innerHTML = filtered.map((animal) => {
         const isTerjual = animal.status === "Terjual";
         const isBooked = animal.status === "Booked";
 
@@ -591,8 +600,7 @@
         return `
           <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm flex flex-col justify-between ${cardOpacityClass}">
             <div>
-              <!-- Foto & Badge Status -->
-              <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden group cursor-pointer" onclick='openPhotoModal(${JSON.stringify(animal).replace(/'/g, "&#39;")})'>
+              <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden group cursor-pointer" onclick='openPhotoModal(${JSON.stringify(animal).replace(/'/g, "'")})'>
                 <img
                   src="${animal.foto}"
                   alt="${animal.kode} - ${animal.ras}"
@@ -602,17 +610,14 @@
                 />
                 <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70"></div>
 
-                <!-- Badge Status -->
                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-md ${badgeClass}">
                   ${animal.status}
                 </span>
 
-                <!-- Kode Hewan Pill -->
                 <span class="absolute top-3 right-3 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-sm text-white font-bold text-xs tracking-wide">
                   ${animal.kode}
                 </span>
 
-                <!-- Hint Zoom Foto -->
                 <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/90 text-slate-800 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition flex items-center gap-1 shadow">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M11 8v6m-3-3h6m6 0a8 8 0 11-16 0 8 8 0 0116 0z" />
@@ -621,7 +626,6 @@
                 </span>
               </div>
 
-              <!-- Detail Konten -->
               <div class="p-4 sm:p-5">
                 <div class="flex items-center justify-between gap-2 mb-1.5">
                   <span class="text-xs font-bold uppercase tracking-wider text-amber-700">${animal.jenis}</span>
@@ -645,7 +649,6 @@
               </div>
             </div>
 
-            <!-- Harga & Tombol Aksi -->
             <div class="px-4 sm:px-5 pb-4 sm:pb-5 pt-1">
               <div class="mb-3">
                 <span class="text-[11px] text-slate-400 font-medium block">Harga Kurban</span>
