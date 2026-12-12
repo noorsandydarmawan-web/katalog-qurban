@@ -403,46 +403,76 @@
   </footer>
 
   <!-- MODAL / POP-UP DETAIL FOTO & VIDEO -->
-  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-4" onclick="closePhotoModal(event)">
-    <div class="bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all" onclick="event.stopPropagation()">
-      <div class="relative bg-slate-900">
-        <!-- Container Foto -->
-        <img id="modalImage" src="" alt="Detail Hewan Kurban" class="w-full max-h-[60vh] object-contain mx-auto" />
+  <div id="photoModal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/80 backdrop-blur-sm p-2.5 sm:p-4" onclick="closePhotoModal(event)">
+    <div class="relative bg-white rounded-2xl max-w-2xl w-full overflow-hidden shadow-2xl transform transition-all max-h-[90dvh] flex flex-col" onclick="event.stopPropagation()">
+      <button onclick="closePhotoModal()" class="absolute top-3 right-3 z-20 w-9 h-9 rounded-full bg-black/65 hover:bg-black text-white flex items-center justify-center transition shadow-md" aria-label="Tutup">
+        ✕
+      </button>
 
-        <!-- Container Pemutar Video Embed (Muncul saat mode video aktif) -->
-        <div id="modalVideoWrapper" class="hidden w-full aspect-video bg-black">
-          <iframe id="modalVideoIframe" class="w-full h-full" src="" title="Video Hewan Kurban" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+      <!-- Area Foto, Thumbnail & Detail yang Bisa Di-Scroll ke Bawah -->
+      <div id="modalScrollBody" class="flex-1 min-h-0 overflow-y-auto overscroll-contain">
+        <div class="relative bg-slate-900">
+          <!-- Container Foto -->
+          <img id="modalImage" src="" alt="Detail Hewan Kurban" onerror="this.src='https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80'" class="w-full max-h-[38vh] sm:max-h-[46vh] object-contain mx-auto select-none" />
+
+          <!-- Tombol Navigasi Foto (Muncul jika foto > 1) -->
+          <button type="button" id="modalPrevPhotoBtn" onclick="prevModalPhoto()" class="hidden absolute left-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center transition shadow-md" aria-label="Foto sebelumnya">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+            </svg>
+          </button>
+          <button type="button" id="modalNextPhotoBtn" onclick="nextModalPhoto()" class="hidden absolute right-3 top-1/2 -translate-y-1/2 z-10 w-10 h-10 rounded-full bg-black/55 hover:bg-black/80 text-white flex items-center justify-center transition shadow-md" aria-label="Foto berikutnya">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+            </svg>
+          </button>
+
+          <!-- Indikator Urutan Foto -->
+          <span id="modalPhotoCounter" class="hidden absolute bottom-3 right-3 z-10 px-2.5 py-1 rounded-full bg-black/65 backdrop-blur-sm text-white text-xs font-bold"></span>
+
+          <!-- Container Pemutar Video Embed (Muncul saat mode video aktif) -->
+          <div id="modalVideoWrapper" class="hidden w-full aspect-video max-h-[44vh] bg-black">
+            <iframe id="modalVideoIframe" class="w-full h-full" src="" title="Video Hewan Kurban" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+          </div>
+
+          <span id="modalBadge" class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow"></span>
         </div>
 
-        <button onclick="closePhotoModal()" class="absolute top-3 right-3 z-10 w-9 h-9 rounded-full bg-black/60 hover:bg-black text-white flex items-center justify-center transition" aria-label="Tutup">
-          ✕
-        </button>
-        <span id="modalBadge" class="absolute top-3 left-3 z-10 px-3 py-1 rounded-full text-xs font-extrabold uppercase tracking-wider shadow"></span>
+        <!-- Strip Thumbnail Multi-Foto -->
+        <div id="modalThumbsWrapper" class="hidden bg-slate-100 border-b border-slate-200 px-4 py-2">
+          <div id="modalThumbsList" class="flex items-center gap-2 overflow-x-auto no-scrollbar"></div>
+        </div>
+
+        <div class="px-4 sm:px-5 py-4 space-y-4">
+          <div>
+            <div class="flex items-center gap-2">
+              <span id="modalKode" class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-[#064e3b] font-extrabold text-xs border border-emerald-200"></span>
+              <span id="modalGrade" class="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 font-bold text-xs border border-amber-200"></span>
+            </div>
+            <h3 id="modalTitle" class="text-lg sm:text-xl font-extrabold text-slate-900 mt-1.5"></h3>
+            <p id="modalSpecs" class="text-sm font-medium text-slate-600 mt-0.5"></p>
+          </div>
+
+          <div id="modalDetailsSection" class="hidden pt-3 border-t border-slate-100">
+            <p class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-2.5">Detail & Kelayakan Kurban</p>
+            <div id="modalDetailsList" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
       </div>
 
-      <div class="p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <!-- Footer Harga & Aksi (Tetap Terlihat Saat Scroll) -->
+      <div class="shrink-0 border-t border-slate-200/80 bg-slate-50/95 px-4 sm:px-5 py-3 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5">
         <div>
-          <div class="flex items-center gap-2">
-            <span id="modalKode" class="px-2.5 py-0.5 rounded-md bg-emerald-50 text-[#064e3b] font-extrabold text-xs border border-emerald-200"></span>
-            <span id="modalGrade" class="px-2.5 py-0.5 rounded-md bg-amber-50 text-amber-700 font-bold text-xs border border-amber-200"></span>
-          </div>
-          <h3 id="modalTitle" class="text-lg font-extrabold text-slate-900 mt-1.5"></h3>
-          <p id="modalSpecs" class="text-sm text-slate-600 mt-0.5"></p>
-          <p id="modalNote" class="hidden text-xs text-slate-500 mt-1 italic"></p>
+          <p class="text-[11px] text-slate-500 font-medium">Harga Kurban</p>
+          <p id="modalPrice" class="text-xl font-extrabold text-[#064e3b] leading-tight"></p>
         </div>
-        <div class="sm:text-right flex flex-col items-stretch sm:items-end gap-2">
-          <div>
-            <p class="text-xs text-slate-400 font-medium">Harga Kurban</p>
-            <p id="modalPrice" class="text-xl font-extrabold text-[#064e3b]"></p>
-          </div>
-          <div class="flex items-center gap-2">
-            <button type="button" id="modalToggleMediaBtn" onclick="toggleModalMedia()" class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-amber-100 hover:bg-amber-200 text-amber-900 transition">
-              ▶ Putar Video
-            </button>
-            <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition">
-              Pesan via WhatsApp
-            </a>
-          </div>
+        <div class="flex items-center gap-2">
+          <button type="button" id="modalToggleMediaBtn" onclick="toggleModalMedia()" class="hidden inline-flex items-center justify-center gap-1.5 px-3.5 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-amber-100 hover:bg-amber-200 text-amber-900 transition">
+            ▶ Putar Video
+          </button>
+          <a id="modalWaBtn" href="#" target="_blank" rel="noopener noreferrer" class="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm transition">
+            Pesan via WhatsApp
+          </a>
         </div>
       </div>
     </div>
@@ -460,6 +490,34 @@
     const GOOGLE_SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTe5-Pm32M-fDki_mFpItR9VNrwP5MZxtxpmTlsCmV3DbmoVCIIRDom-YpiNa0PAbNGggWUsc5Rc9Vl/pub?gid=0&single=true&output=csv";
     // =========================================================================
 
+    const FALLBACK_IMAGE = "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80";
+
+    const DEFAULT_MEDIA_POOL = {
+      Sapi: [
+        "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1570042225831-d98fa7577f1e?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1566527462180-4431f043c85d?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1596733430284-f7437764b1a9?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1527153857715-3908f2bae5e8?auto=format&fit=crop&w=900&q=80"
+      ],
+      Domba: [
+        "https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1511117833895-4b473c0b85d6?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1524684463181-5857e5b6f856?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1535979863199-3c77338429a0?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1682618246064-cec2df032a4c?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1730327984212-ad84d892a4cb?auto=format&fit=crop&w=900&q=80"
+      ],
+      Kambing: [
+        "https://images.unsplash.com/photo-1524024973431-2ad916746881?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1664953674000-1dbf1dd3fc06?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1559660499-6716b5157a61?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1563169721-8f27f0921bb8?auto=format&fit=crop&w=900&q=80",
+        "https://images.unsplash.com/photo-1662307413483-e8e81df7052e?auto=format&fit=crop&w=900&q=80"
+      ]
+    };
+
     const DUMMY_ANIMALS = [
       {
         kode: "SP-01",
@@ -469,9 +527,63 @@
         grade: "Super Platinum",
         harga: 28500000,
         status: "Ready",
-        foto: "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80",
-        video: "",
-        keterangan: ""
+        foto: DEFAULT_MEDIA_POOL.Sapi[0],
+        fotos: [
+          DEFAULT_MEDIA_POOL.Sapi[0],
+          DEFAULT_MEDIA_POOL.Sapi[3],
+          DEFAULT_MEDIA_POOL.Sapi[4],
+          DEFAULT_MEDIA_POOL.Sapi[5]
+        ],
+        video: "https://www.youtube.com/watch?v=kUN8Xz2ZSVg",
+        usia: "2,5 Tahun (Sudah Poel)",
+        asal: "Wonogiri, Jawa Tengah",
+        kesehatan: "Sehat, bebas PMK & LSD, sudah vitamin + obat cacing",
+        ciri: "Bulu merah bata bersih, punggung lebar, postur kekar & aktif",
+        keterangan: "Gratis pakan, perawatan kandang hingga H-1, dan kirim area Jabodetabek."
+      },
+      {
+        kode: "SP-02",
+        jenis: "Sapi",
+        ras: "Sapi Simental",
+        bobot: "360 - 390 kg",
+        grade: "Grade A",
+        harga: 24500000,
+        status: "Booked",
+        foto: DEFAULT_MEDIA_POOL.Sapi[1],
+        fotos: [
+          DEFAULT_MEDIA_POOL.Sapi[1],
+          DEFAULT_MEDIA_POOL.Sapi[4],
+          DEFAULT_MEDIA_POOL.Sapi[5],
+          DEFAULT_MEDIA_POOL.Sapi[3]
+        ],
+        video: "https://www.youtube.com/watch?v=kUN8Xz2ZSVg",
+        usia: "2,5 Tahun (Sudah Poel)",
+        asal: "Boyolali, Jawa Tengah",
+        kesehatan: "Sehat, lolos pemeriksaan dokter hewan & SKKH",
+        ciri: "Kepala putih khas Simental, badan padat, nafsu makan lahap",
+        keterangan: "Tersedia antrean apabila pemesan sebelumnya membatalkan."
+      },
+      {
+        kode: "SP-03",
+        jenis: "Sapi",
+        ras: "Sapi Bali",
+        bobot: "280 - 310 kg",
+        grade: "Ekonomis",
+        harga: 19800000,
+        status: "Terjual",
+        foto: DEFAULT_MEDIA_POOL.Sapi[2],
+        fotos: [
+          DEFAULT_MEDIA_POOL.Sapi[2],
+          DEFAULT_MEDIA_POOL.Sapi[5],
+          DEFAULT_MEDIA_POOL.Sapi[3],
+          DEFAULT_MEDIA_POOL.Sapi[4]
+        ],
+        video: "https://www.youtube.com/watch?v=kUN8Xz2ZSVg",
+        usia: "2 Tahun (Poel 1 Pasang)",
+        asal: "Bali / NTB",
+        kesehatan: "Sehat, bebas penyakit menular, perawatan rutin",
+        ciri: "Persentase karkas daging tinggi, tulang tipis, lincah",
+        keterangan: "Alhamdulillah sudah terjual. Cek kode sapi lainnya yang masih Ready."
       },
       {
         kode: "DM-01",
@@ -481,18 +593,83 @@
         grade: "VIP Tanduk",
         harga: 4750000,
         status: "Ready",
-        foto: "https://images.unsplash.com/photo-1484557985045-edf25e08da73?auto=format&fit=crop&w=900&q=80",
-        video: "",
-        keterangan: ""
+        foto: DEFAULT_MEDIA_POOL.Domba[0],
+        fotos: [
+          DEFAULT_MEDIA_POOL.Domba[0],
+          DEFAULT_MEDIA_POOL.Domba[2],
+          DEFAULT_MEDIA_POOL.Domba[3],
+          DEFAULT_MEDIA_POOL.Domba[4]
+        ],
+        video: "https://www.youtube.com/watch?v=CnTIdZw2QlI",
+        usia: "16 Bulan (Sudah Poel)",
+        asal: "Garut, Jawa Barat",
+        kesehatan: "Sehat, lincah, sudah dicukur rapi & diberi vitamin",
+        ciri: "Tanduk kokoh melingkar simetris, dada bidang, bulu bersih",
+        keterangan: "Gratis penitipan & pakan hingga H-1 serta antar area Jakarta Timur & Depok."
+      },
+      {
+        kode: "DM-02",
+        jenis: "Domba",
+        ras: "Domba Texel",
+        bobot: "35 - 38 kg",
+        grade: "Grade A",
+        harga: 3650000,
+        status: "Ready",
+        foto: DEFAULT_MEDIA_POOL.Domba[1],
+        fotos: [
+          DEFAULT_MEDIA_POOL.Domba[1],
+          DEFAULT_MEDIA_POOL.Domba[3],
+          DEFAULT_MEDIA_POOL.Domba[4],
+          DEFAULT_MEDIA_POOL.Domba[5]
+        ],
+        video: "https://www.youtube.com/watch?v=sutZc7ajdiM",
+        usia: "14 Bulan (Sudah Poel)",
+        asal: "Wonosobo, Jawa Tengah",
+        kesehatan: "Sehat, bebas scabies & cacing, nafsu makan sangat baik",
+        ciri: "Postur bulat berisi daging tebal, bulu putih bersih",
+        keterangan: "Gratis perawatan intensif di kandang Cijantung sampai hari penyembelihan."
+      },
+      {
+        kode: "KB-01",
+        jenis: "Kambing",
+        ras: "Kambing Etawa Super",
+        bobot: "38 - 42 kg",
+        grade: "Super",
+        harga: 4200000,
+        status: "Booked",
+        foto: DEFAULT_MEDIA_POOL.Kambing[0],
+        fotos: [
+          DEFAULT_MEDIA_POOL.Kambing[0],
+          DEFAULT_MEDIA_POOL.Kambing[1],
+          DEFAULT_MEDIA_POOL.Kambing[2],
+          DEFAULT_MEDIA_POOL.Kambing[3]
+        ],
+        video: "https://www.youtube.com/watch?v=CnTIdZw2QlI",
+        usia: "18 Bulan (Sudah Poel)",
+        asal: "Kaligesing, Purworejo",
+        kesehatan: "Sehat, mata cerah, bebas penyakit, sudah obat cacing",
+        ciri: "Telinga panjang melengkung, postur tinggi gagah, warna kontras",
+        keterangan: "Status Booked (DP masuk). Bisa tanyakan stok kambing Etawa lain ke admin."
       }
     ];
 
+    const DEFAULT_PROFILE_BY_KODE = Object.fromEntries(DUMMY_ANIMALS.map(item => [item.kode.toUpperCase(), item]));
+    const DEFAULT_PROFILE_BY_JENIS = {
+      Sapi: DUMMY_ANIMALS[0],
+      Domba: DUMMY_ANIMALS[3],
+      Kambing: DUMMY_ANIMALS[5]
+    };
+
     let allAnimals = [];
+    let currentFilteredAnimals = [];
+    let cardPhotoIndices = {};
     let filterJenis = "Semua";
     let filterStatus = "Semua";
     let searchQuery = "";
     let sortBy = "default";
     let currentModalVideoEmbed = "";
+    let currentModalPhotos = [];
+    let currentModalPhotoIndex = 0;
     let isShowingVideo = false;
 
     function initBranding() {
@@ -535,13 +712,86 @@
     }
 
     function formatImageUrl(url) {
-      if (!url) return "https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80";
+      if (!url) return FALLBACK_IMAGE;
       const trimmed = url.trim();
       const driveMatch = trimmed.match(/\/d\/([a-zA-Z0-9_-]+)/) || trimmed.match(/[?&]id=([a-zA-Z0-9_-]+)/);
       if (trimmed.includes("drive.google.com") && driveMatch && driveMatch[1]) {
         return `https://drive.google.com/thumbnail?id=${driveMatch[1]}&sz=w1000`;
       }
       return trimmed;
+    }
+
+    function isPlaceholderPhotoUrl(url) {
+      return /^https?:\/\/url-foto-/i.test((url || "").trim());
+    }
+
+    function splitPhotoUrls(raw) {
+      if (!raw || typeof raw !== "string") return [];
+      return raw
+        .split(/[\n\r|;,]+/)
+        .flatMap(part => part.trim().split(/\s+(?=https?:\/\/)/i))
+        .map(u => u.trim())
+        .filter(u => u && !isPlaceholderPhotoUrl(u));
+    }
+
+    function extractAnimalPhotos(obj, headers) {
+      const candidates = [];
+      const primaryKeys = ["foto", "foto1", "foto_1", "foto 1", "gambar", "gambar1"];
+      primaryKeys.forEach(k => {
+        if (obj[k]) candidates.push(...splitPhotoUrls(obj[k]));
+      });
+
+      const extraPhotoKeys = headers
+        .filter(h => !primaryKeys.includes(h) && /^(foto|gambar)([\s_-]*\d+|_.+|\s+.+)?$/i.test(h))
+        .sort((a, b) => {
+          const matchA = a.match(/(\d+)/);
+          const matchB = b.match(/(\d+)/);
+          const numA = matchA ? parseInt(matchA[1], 10) : 999;
+          const numB = matchB ? parseInt(matchB[1], 10) : 999;
+          return numA - numB;
+        });
+
+      extraPhotoKeys.forEach(k => {
+        if (obj[k]) candidates.push(...splitPhotoUrls(obj[k]));
+      });
+
+      const formatted = [];
+      const seen = new Set();
+      for (const rawUrl of candidates) {
+        const url = formatImageUrl(rawUrl);
+        if (url && !seen.has(url)) {
+          seen.add(url);
+          formatted.push(url);
+        }
+      }
+
+      return formatted;
+    }
+
+    function mergeUniquePhotos(primaryList, poolList, minCount = 4) {
+      const result = [];
+      const seen = new Set();
+      for (const url of [...primaryList, ...poolList]) {
+        const formatted = formatImageUrl(url);
+        if (formatted && !seen.has(formatted)) {
+          seen.add(formatted);
+          result.push(formatted);
+          if (primaryList.length >= minCount && result.length >= primaryList.length) break;
+        }
+        if (result.length >= minCount && primaryList.length < minCount) break;
+      }
+      return result.length > 0 ? result : [FALLBACK_IMAGE];
+    }
+
+    function getAnimalPhotos(animal) {
+      if (Array.isArray(animal?.fotos) && animal.fotos.length > 0) {
+        return animal.fotos.map(formatImageUrl);
+      }
+      if (animal?.foto) {
+        const split = splitPhotoUrls(animal.foto).map(formatImageUrl);
+        if (split.length > 0) return split;
+      }
+      return [FALLBACK_IMAGE];
     }
 
     function parseCSV(csvText) {
@@ -587,24 +837,56 @@
       if (rows.length < 2) return [];
 
       const headers = rows[0].map(h => h.toLowerCase().trim());
+      const detailColumnKeys = [
+        "usia", "umur", "poel", "usia & poel", "usia_poel",
+        "asal", "asal ternak", "asal_ternak", "daerah",
+        "kesehatan", "status kesehatan", "status_kesehatan", "vaksin",
+        "ciri", "ciri fisik", "ciri_fisik", "keunggulan", "karakteristik",
+        "keterangan", "catatan", "fasilitas", "deskripsi"
+      ];
+      const hasDetailColumns = headers.some(h => detailColumnKeys.includes(h));
+
       return rows.slice(1).map(r => {
         const obj = {};
         headers.forEach((h, idx) => {
           obj[h] = r[idx] || "";
         });
 
+        const kode = (obj.kode || "-").trim();
+        const jenis = normalizeJenis(obj.jenis || "Sapi");
+        const profile = DEFAULT_PROFILE_BY_KODE[kode.toUpperCase()] || DEFAULT_PROFILE_BY_JENIS[jenis] || DEFAULT_PROFILE_BY_JENIS.Sapi;
+
+        const sheetPhotos = extractAnimalPhotos(obj, headers);
+        const fotos = hasDetailColumns
+          ? (sheetPhotos.length > 0 ? sheetPhotos : [FALLBACK_IMAGE])
+          : mergeUniquePhotos(sheetPhotos, [...(profile.fotos || []), ...(DEFAULT_MEDIA_POOL[jenis] || DEFAULT_MEDIA_POOL.Sapi)], 4);
+
+        const sheetVideo = (obj.video || "").trim();
+        const video = hasDetailColumns ? sheetVideo : (sheetVideo || profile.video || "");
+
+        const sheetUsia = (obj.usia || obj.umur || obj.poel || obj["usia & poel"] || obj.usia_poel || "").trim();
+        const sheetAsal = (obj.asal || obj["asal ternak"] || obj.asal_ternak || obj.daerah || "").trim();
+        const sheetKesehatan = (obj.kesehatan || obj["status kesehatan"] || obj.status_kesehatan || obj.vaksin || "").trim();
+        const sheetCiri = (obj.ciri || obj["ciri fisik"] || obj.ciri_fisik || obj.keunggulan || obj.karakteristik || "").trim();
+        const sheetKeterangan = (obj.keterangan || obj.catatan || obj.fasilitas || obj.deskripsi || "").trim();
+
         const rawHarga = String(obj.harga || "0").replace(/[^0-9]/g, "");
         return {
-          kode: obj.kode || "-",
-          jenis: normalizeJenis(obj.jenis || "Sapi"),
+          kode,
+          jenis,
           ras: obj.ras || obj.jenis || "Hewan Kurban",
           bobot: obj.bobot || "-",
           grade: obj.grade || obj.kelas || "Standar",
           harga: parseInt(rawHarga, 10) || 0,
           status: normalizeStatus(obj.status || "Ready"),
-          foto: formatImageUrl(obj.foto),
-          video: (obj.video || "").trim(),
-          keterangan: (obj.keterangan || obj.catatan || "").trim()
+          foto: fotos[0],
+          fotos,
+          video,
+          usia: hasDetailColumns ? sheetUsia : (sheetUsia || profile.usia || ""),
+          asal: hasDetailColumns ? sheetAsal : (sheetAsal || profile.asal || ""),
+          kesehatan: hasDetailColumns ? sheetKesehatan : (sheetKesehatan || profile.kesehatan || ""),
+          ciri: hasDetailColumns ? sheetCiri : (sheetCiri || profile.ciri || ""),
+          keterangan: hasDetailColumns ? sheetKeterangan : (sheetKeterangan || profile.keterangan || "")
         };
       });
     }
@@ -719,7 +1001,8 @@
           item.kode.toLowerCase().includes(q) ||
           item.bobot.toLowerCase().includes(q) ||
           item.ras.toLowerCase().includes(q) ||
-          item.grade.toLowerCase().includes(q);
+          item.grade.toLowerCase().includes(q) ||
+          (item.asal || "").toLowerCase().includes(q);
         return matchJenis && matchStatus && matchSearch;
       });
 
@@ -728,6 +1011,9 @@
       } else if (sortBy === "price-desc") {
         filtered.sort((a, b) => b.harga - a.harga);
       }
+
+      currentFilteredAnimals = filtered;
+      cardPhotoIndices = {};
 
       resultCountEl.textContent = filtered.length;
 
@@ -742,10 +1028,13 @@
 
       emptyEl.classList.add("hidden");
 
-      gridEl.innerHTML = filtered.map((animal) => {
+      gridEl.innerHTML = filtered.map((animal, idx) => {
         const isTerjual = animal.status === "Terjual";
         const isBooked = animal.status === "Booked";
         const hasVideo = Boolean(getYoutubeEmbedUrl(animal.video));
+        const fotos = getAnimalPhotos(animal);
+        const hasMultiPhoto = fotos.length > 1;
+        cardPhotoIndices[idx] = 0;
 
         let badgeClass = "bg-emerald-600 text-white";
         if (isBooked) badgeClass = "bg-amber-500 text-slate-950";
@@ -754,20 +1043,20 @@
         const cardOpacityClass = isTerjual ? "opacity-75 grayscale-[35%]" : "card-hover";
         const hargaStr = formatRupiah(animal.harga);
         const waUrl = buildWaOrderLink(animal);
-        const safeAnimalJson = JSON.stringify(animal).replace(/'/g, "'");
 
         return `
           <article class="bg-white rounded-2xl border border-slate-200/90 overflow-hidden shadow-sm flex flex-col justify-between ${cardOpacityClass}">
             <div>
-              <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden group cursor-pointer" onclick='openPhotoModal(${safeAnimalJson})'>
+              <div class="relative aspect-[4/3] bg-slate-100 overflow-hidden group cursor-pointer" onclick="openPhotoModal(${idx}, false, cardPhotoIndices[${idx}] || 0)">
                 <img
-                  src="${animal.foto}"
+                  id="cardImg-${idx}"
+                  src="${fotos[0]}"
                   alt="${animal.kode} - ${animal.ras}"
                   loading="lazy"
-                  onerror="this.src='https://images.unsplash.com/photo-1546445317-29f4545e9d53?auto=format&fit=crop&w=900&q=80'"
+                  onerror="this.src='${FALLBACK_IMAGE}'"
                   class="w-full h-full object-cover transition duration-500 group-hover:scale-105"
                 />
-                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70"></div>
+                <div class="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-70 pointer-events-none"></div>
 
                 <span class="absolute top-3 left-3 px-3 py-1 rounded-full text-[11px] font-extrabold uppercase tracking-wider shadow-md ${badgeClass}">
                   ${animal.status}
@@ -777,10 +1066,32 @@
                   ${animal.kode}
                 </span>
 
+                ${hasMultiPhoto ? `
+                  <button type="button" onclick="event.stopPropagation(); cycleCardPhoto(${idx}, -1)" aria-label="Foto sebelumnya" class="absolute left-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition shadow">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+                    </svg>
+                  </button>
+                  <button type="button" onclick="event.stopPropagation(); cycleCardPhoto(${idx}, 1)" aria-label="Foto berikutnya" class="absolute right-2 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-black/50 hover:bg-black/75 text-white flex items-center justify-center opacity-90 sm:opacity-0 sm:group-hover:opacity-100 transition shadow">
+                    <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+                    </svg>
+                  </button>
+                ` : ""}
+
                 ${hasVideo ? `
-                  <button type="button" onclick='event.stopPropagation(); openPhotoModal(${safeAnimalJson}, true)' class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold flex items-center gap-1 shadow">
+                  <button type="button" onclick="event.stopPropagation(); openPhotoModal(${idx}, true)" class="absolute bottom-2.5 left-3 px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-slate-950 text-[11px] font-extrabold flex items-center gap-1 shadow">
                     <span>▶ Lihat Video</span>
                   </button>
+                ` : ""}
+
+                ${hasMultiPhoto ? `
+                  <span id="cardPhotoCount-${idx}" class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-slate-950/75 backdrop-blur-sm text-white text-[11px] font-bold flex items-center gap-1 shadow group-hover:opacity-0 transition">
+                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                      <path stroke-linecap="round" stroke-linejoin="round" d="M4 16l4.586-4.586a2 2 0 012.828 0L16 16m-2-2l1.586-1.586a2 2 0 012.828 0L20 14m-6-6h.01M6 20h12a2 2 0 002-2V6a2 2 0 00-2-2H6a2 2 0 00-2 2v12a2 2 0 002 2z" />
+                    </svg>
+                    <span>1/${fotos.length}</span>
+                  </span>
                 ` : ""}
 
                 <span class="absolute bottom-2.5 right-2.5 px-2.5 py-1 rounded-lg bg-white/90 text-slate-800 text-[11px] font-semibold opacity-0 group-hover:opacity-100 transition flex items-center gap-1 shadow">
@@ -821,7 +1132,7 @@
                   <span class="text-[11px] text-slate-400 font-medium block">Harga Kurban</span>
                   <span class="text-xl font-extrabold text-[#064e3b]">${hargaStr}</span>
                 </div>
-                <button onclick='shareAnimal(${safeAnimalJson})' title="Bagikan detail hewan ini" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition flex items-center gap-1">
+                <button onclick="shareAnimal(currentFilteredAnimals[${idx}])" title="Bagikan detail hewan ini" class="px-2.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-600 text-xs font-semibold transition flex items-center gap-1">
                   <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
                     <path stroke-linecap="round" stroke-linejoin="round" d="M8.684 13.342C8.886 12.938 9 12.482 9 12c0-.482-.114-.938-.316-1.342m0 2.684a3 3 0 110-2.684m0 2.684l6.632 3.316m-6.632-6l6.632-3.316m0 0a3 3 0 105.367-2.684 3 3 0 00-5.367 2.684zm0 9.316a3 3 0 105.368 2.684 3 3 0 00-5.368-2.684z" />
                   </svg>
@@ -845,6 +1156,26 @@
       }).join("");
     }
 
+    function cycleCardPhoto(idx, delta) {
+      const animal = currentFilteredAnimals[idx];
+      if (!animal) return;
+      const fotos = getAnimalPhotos(animal);
+      if (fotos.length <= 1) return;
+
+      const current = cardPhotoIndices[idx] || 0;
+      const next = (current + delta + fotos.length) % fotos.length;
+      cardPhotoIndices[idx] = next;
+
+      const imgEl = document.getElementById(`cardImg-${idx}`);
+      if (imgEl) imgEl.src = fotos[next];
+
+      const countEl = document.getElementById(`cardPhotoCount-${idx}`);
+      if (countEl) {
+        const spanEl = countEl.querySelector("span");
+        if (spanEl) spanEl.textContent = `${next + 1}/${fotos.length}`;
+      }
+    }
+
     function getYoutubeEmbedUrl(url) {
       if (!url) return "";
       const trimmed = url.trim();
@@ -855,26 +1186,29 @@
       return "";
     }
 
-    function openPhotoModal(animal, startWithVideo = false) {
+    function openPhotoModal(animalOrIdx, startWithVideo = false, startPhotoIndex = 0) {
+      const animal = typeof animalOrIdx === "number" ? currentFilteredAnimals[animalOrIdx] : animalOrIdx;
+      if (!animal) return;
+
       const modal = document.getElementById("photoModal");
       const isTerjual = animal.status === "Terjual";
       const isBooked = animal.status === "Booked";
       currentModalVideoEmbed = getYoutubeEmbedUrl(animal.video);
+      currentModalPhotos = getAnimalPhotos(animal);
+      currentModalPhotoIndex = Math.max(0, Math.min(startPhotoIndex, currentModalPhotos.length - 1));
 
-      document.getElementById("modalImage").src = animal.foto;
+      renderModalThumbs();
+      updateModalPhotoDisplay();
+
       document.getElementById("modalKode").textContent = animal.kode;
       document.getElementById("modalGrade").textContent = animal.grade;
       document.getElementById("modalTitle").textContent = `${animal.jenis} - ${animal.ras}`;
       document.getElementById("modalSpecs").textContent = `Estimasi Bobot: ${animal.bobot}`;
       document.getElementById("modalPrice").textContent = formatRupiah(animal.harga);
 
-      const noteEl = document.getElementById("modalNote");
-      if (animal.keterangan) {
-        noteEl.textContent = animal.keterangan;
-        noteEl.classList.remove("hidden");
-      } else {
-        noteEl.classList.add("hidden");
-      }
+      renderModalDetails(animal);
+      const scrollBody = document.getElementById("modalScrollBody");
+      if (scrollBody) scrollBody.scrollTop = 0;
 
       const toggleBtn = document.getElementById("modalToggleMediaBtn");
       if (currentModalVideoEmbed) {
@@ -895,17 +1229,155 @@
       const waBtn = document.getElementById("modalWaBtn");
       if (isTerjual) {
         waBtn.removeAttribute("href");
-        waBtn.className = "inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-200 text-slate-500 cursor-not-allowed pointer-events-none";
+        waBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-slate-200 text-slate-500 cursor-not-allowed pointer-events-none";
         waBtn.textContent = "Sudah Terjual";
       } else {
         waBtn.href = buildWaOrderLink(animal);
-        waBtn.className = "inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#064e3b] hover:bg-emerald-950 text-white transition";
+        waBtn.className = "flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl font-bold text-xs sm:text-sm bg-[#064e3b] hover:bg-emerald-950 text-white transition";
         waBtn.textContent = "Pesan via WhatsApp";
       }
 
       modal.classList.remove("hidden");
       modal.classList.add("flex");
       document.body.style.overflow = "hidden";
+    }
+
+    function escapeHtml(str) {
+      return String(str || "")
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function renderModalDetails(animal) {
+      const sectionEl = document.getElementById("modalDetailsSection");
+      const listEl = document.getElementById("modalDetailsList");
+
+      const detailItems = [
+        {
+          label: "Usia & Syarat Syariat",
+          value: animal.usia,
+          spanFull: false,
+          icon: `<svg class="w-4 h-4 text-[#064e3b]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" /></svg>`
+        },
+        {
+          label: "Asal Ternak",
+          value: animal.asal,
+          spanFull: false,
+          icon: `<svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z" /><path stroke-linecap="round" stroke-linejoin="round" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z" /></svg>`
+        },
+        {
+          label: "Kesehatan & Perawatan",
+          value: animal.kesehatan,
+          spanFull: true,
+          icon: `<svg class="w-4 h-4 text-emerald-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z" /></svg>`
+        },
+        {
+          label: "Ciri Fisik / Keunggulan",
+          value: animal.ciri,
+          spanFull: true,
+          icon: `<svg class="w-4 h-4 text-amber-700" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 3v4M3 5h4M6 17v4m-2-2h4m5-16l2.286 6.857L21 12l-5.714 2.143L13 21l-2.286-6.857L5 12l5.714-2.143L13 3z" /></svg>`
+        },
+        {
+          label: "Keterangan & Fasilitas",
+          value: animal.keterangan,
+          spanFull: true,
+          icon: `<svg class="w-4 h-4 text-[#064e3b]" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" /></svg>`
+        }
+      ].filter(item => item.value && item.value.trim() !== "");
+
+      if (detailItems.length === 0) {
+        sectionEl.classList.add("hidden");
+        listEl.innerHTML = "";
+        return;
+      }
+
+      sectionEl.classList.remove("hidden");
+      listEl.innerHTML = detailItems.map(item => `
+        <div class="${item.spanFull ? 'sm:col-span-2' : ''} bg-slate-50 border border-slate-200/80 rounded-xl p-3 flex items-start gap-2.5">
+          <div class="w-7 h-7 rounded-lg bg-white border border-slate-200/80 flex items-center justify-center shrink-0 mt-0.5 shadow-sm">
+            ${item.icon}
+          </div>
+          <div class="min-w-0">
+            <p class="text-[11px] font-bold uppercase tracking-wide text-slate-400">${item.label}</p>
+            <p class="text-xs sm:text-sm font-semibold text-slate-800 mt-0.5 leading-snug">${escapeHtml(item.value)}</p>
+          </div>
+        </div>
+      `).join("");
+    }
+
+    function renderModalThumbs() {
+      const thumbsWrapper = document.getElementById("modalThumbsWrapper");
+      const thumbsList = document.getElementById("modalThumbsList");
+
+      if (currentModalPhotos.length <= 1) {
+        thumbsWrapper.classList.add("hidden");
+        thumbsList.innerHTML = "";
+        return;
+      }
+
+      thumbsWrapper.classList.remove("hidden");
+      thumbsList.innerHTML = currentModalPhotos.map((url, idx) => `
+        <button
+          type="button"
+          onclick="setModalPhoto(${idx})"
+          class="modal-thumb-btn relative w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden border-2 shrink-0 transition bg-slate-200 ${idx === currentModalPhotoIndex ? 'border-[#064e3b] ring-2 ring-[#064e3b]/30 opacity-100' : 'border-transparent opacity-65 hover:opacity-100'}"
+          aria-label="Lihat foto ${idx + 1}"
+        >
+          <img src="${url}" alt="Thumbnail ${idx + 1}" onerror="this.src='${FALLBACK_IMAGE}'" class="w-full h-full object-cover" />
+        </button>
+      `).join("");
+    }
+
+    function updateModalPhotoDisplay() {
+      const imgEl = document.getElementById("modalImage");
+      const prevBtn = document.getElementById("modalPrevPhotoBtn");
+      const nextBtn = document.getElementById("modalNextPhotoBtn");
+      const counterEl = document.getElementById("modalPhotoCounter");
+      const hasMulti = currentModalPhotos.length > 1;
+
+      imgEl.src = currentModalPhotos[currentModalPhotoIndex] || FALLBACK_IMAGE;
+
+      const showPhotoControls = hasMulti && !isShowingVideo;
+      prevBtn.classList.toggle("hidden", !showPhotoControls);
+      nextBtn.classList.toggle("hidden", !showPhotoControls);
+      counterEl.classList.toggle("hidden", !showPhotoControls);
+
+      if (hasMulti) {
+        counterEl.textContent = `Foto ${currentModalPhotoIndex + 1} / ${currentModalPhotos.length}`;
+      }
+
+      document.querySelectorAll(".modal-thumb-btn").forEach((btn, idx) => {
+        if (idx === currentModalPhotoIndex && !isShowingVideo) {
+          btn.className = "modal-thumb-btn relative w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden border-2 shrink-0 transition bg-slate-200 border-[#064e3b] ring-2 ring-[#064e3b]/30 opacity-100";
+        } else {
+          btn.className = "modal-thumb-btn relative w-16 h-12 sm:w-20 sm:h-14 rounded-lg overflow-hidden border-2 shrink-0 transition bg-slate-200 border-transparent opacity-65 hover:opacity-100";
+        }
+      });
+    }
+
+    function setModalPhoto(idx) {
+      if (idx < 0 || idx >= currentModalPhotos.length) return;
+      currentModalPhotoIndex = idx;
+      if (isShowingVideo) {
+        setModalMediaMode(false);
+      } else {
+        updateModalPhotoDisplay();
+      }
+    }
+
+    function prevModalPhoto() {
+      if (currentModalPhotos.length <= 1) return;
+      currentModalPhotoIndex = (currentModalPhotoIndex - 1 + currentModalPhotos.length) % currentModalPhotos.length;
+      updateModalPhotoDisplay();
+    }
+
+    function nextModalPhoto() {
+      if (currentModalPhotos.length <= 1) return;
+      currentModalPhotoIndex = (currentModalPhotoIndex + 1) % currentModalPhotos.length;
+      updateModalPhotoDisplay();
     }
 
     function setModalMediaMode(showVideo) {
@@ -926,6 +1398,7 @@
         imgEl.classList.remove("hidden");
         toggleBtn.textContent = "▶ Putar Video";
       }
+      updateModalPhotoDisplay();
     }
 
     function toggleModalMedia() {
@@ -1006,8 +1479,25 @@
     }
 
     document.addEventListener("keydown", (e) => {
+      const modal = document.getElementById("photoModal");
+      if (modal.classList.contains("hidden")) return;
       if (e.key === "Escape") closePhotoModal();
+      else if (e.key === "ArrowLeft" && !isShowingVideo) prevModalPhoto();
+      else if (e.key === "ArrowRight" && !isShowingVideo) nextModalPhoto();
     });
+
+    let touchStartX = 0;
+    const modalImageEl = document.getElementById("modalImage");
+    modalImageEl.addEventListener("touchstart", (e) => {
+      touchStartX = e.changedTouches[0].screenX;
+    }, { passive: true });
+    modalImageEl.addEventListener("touchend", (e) => {
+      const diff = e.changedTouches[0].screenX - touchStartX;
+      if (Math.abs(diff) > 40 && !isShowingVideo) {
+        if (diff > 0) prevModalPhoto();
+        else nextModalPhoto();
+      }
+    }, { passive: true });
 
     initBranding();
     loadCatalogData();
